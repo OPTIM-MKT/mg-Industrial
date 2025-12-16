@@ -1,0 +1,14 @@
+---
+import Banner from "./shared/Banner.astro";
+const BannerContent = {
+  kicker: "Todo esto con servicio personalizado",
+  title: "Ofrecemos asesoría para el producto",
+  highlight: "adecuado a su necesidad",
+  body: "Precios competitivos, fletes sin cargo a su planta en cualquier parte de la Republica Mexicana y tiempos de entrega cortos.",
+  isSecondary: true,
+  primaryButton: "Agendar Cita",
+  secondaryButton: "Contacto directo",
+};
+---
+
+<Banner isSmall {...BannerContent} />

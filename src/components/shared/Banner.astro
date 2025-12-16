@@ -1,0 +1,135 @@
+---
+import Container from "@components/shared/Container.astro";
+import { LuArrowRight } from "react-icons/lu";
+import { FaWhatsapp } from "react-icons/fa";
+
+interface Props {
+  kicker: string;
+  title: string;
+  highlight?: string;
+  BgImage?: string;
+  body: string;
+  isSecondary?: boolean;
+  primaryButton: string;
+  secondaryButton?: string;
+  isSmall?: boolean;
+}
+
+const {
+  kicker,
+  title,
+  highlight,
+  BgImage = "Home",
+  body,
+  isSecondary = false,
+  primaryButton,
+  secondaryButton,
+  isSmall = false,
+} = Astro.props;
+---
+
+<section
+  class={`relative isolate ${isSmall ? "min-h-[35svh]" : "min-h-[70svh]"} flex flex-col justify-center items-center bg-cover bg-fixed bg-center`}
+  style={`background-image: url('/images/${BgImage}.webp');`}
+>
+  <div class="absolute inset-0 bg-black/50 -z-10"></div>
+
+  <Container isPy16={true}>
+    <main class="justify-center items-center flex flex-col gap-2 text-center">
+      <div
+        class="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary to-transparent"
+      >
+      </div>
+      <div
+        class="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary to-transparent"
+      >
+      </div>
+
+      <div>
+        <div>
+          <span
+            class="inline-block text-white text-xs tracking-[0.3em] uppercase mb-6 animate-fade-in opacity-0"
+            style="animation-delay: 0s;"
+          >
+            {kicker}
+          </span>
+
+          <h2
+            class="text-3xl md:text-4xl lg:text-5xl text-white xl:text-6xl mb-8 animate-fade-in-up opacity-0"
+            style="animation-delay: 100ms;"
+          >
+            {title}{" "}
+            <span class="text-primary">{highlight}</span>
+          </h2>
+
+          <p
+            class="text-lg mb-12 max-w-2xl mx-auto animate-fade-in-up opacity-0 text-white"
+            style="animation-delay: 200ms;"
+          >
+            {body}
+          </p>
+
+          <div
+            class="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in-up opacity-0"
+            style="animation-delay: 300ms;"
+          >
+            <div
+              class="transform transition-transform duration-300 hover:scale-105 active:scale-95"
+            >
+              <a
+                href="/contacto"
+                class="flex items-center gap-3 bg-BgPrimary text-white px-8 py-4 rounded-sm font-thin text-lg transition-all hover:scale-105 shadow-xl"
+              >
+                {primaryButton}
+                <LuArrowRight size={16} />
+              </a>
+            </div>
+            {
+              isSecondary && (
+                <div class="transform transition-transform duration-300 hover:scale-105 active:scale-95">
+                  <a
+                    href="https://wa.me/528119118368"
+                    class="flex items-center gap-3 px-8 py-4 cursor-pointer text-lg border border-white text-white hover:bg-white hover:text-black ease-in duration-300 font-bold rounded-sm transition-all shadow-lg hover:shadow-xl"
+                  >
+                    {secondaryButton}
+                    <FaWhatsapp size={16} />
+                  </a>
+                </div>
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </main>
+  </Container>
+</section>
+
+<style>
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out forwards;
+  }
+</style>

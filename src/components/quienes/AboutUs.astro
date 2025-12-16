@@ -1,0 +1,31 @@
+---
+import { Image } from "astro:assets";
+import { quienesData } from "../../data/quienesData";
+
+const { body, body2, image } = quienesData;
+---
+
+<section class="mt-12">
+  <div class="px-4 md:px-6">
+    <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16">
+      {/* Texto */}
+      <div class="w-full md:w-1/2 space-y-6">
+        <p class="text-base md:text-lg leading-relaxed text-blackMate">
+          {body}
+        </p>
+        <p class="text-base md:text-lg leading-relaxed text-blackMate">
+          {body2}
+        </p>
+      </div>
+
+      {/* Imagen */}
+      <div class="w-full md:w-1/2 flex justify-center md:justify-end">
+        <Image
+          src={image}
+          alt="Instalaciones de MG Industrial"
+          class="rounded-l-lg w-full max-w-xl shadow-2xl object-cover"
+        />
+      </div>
+    </div>
+  </div>
+</section>

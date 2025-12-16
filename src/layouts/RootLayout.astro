@@ -1,0 +1,83 @@
+---
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import { ClientRouter } from "astro:transitions";
+import ScrollToTop from "@components/shared/ScrollTop";
+import "../styles/global.css";
+import { SEO } from "astro-seo";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  showHeader?: boolean;
+}
+
+const {
+  title,
+  description = "Déjanos hacerte la vida más fácil",
+  image = "/icon.ico",
+  showHeader = true,
+} = Astro.props;
+
+const siteUrl = Astro.url.origin;
+const socialImageURL = new URL(image, siteUrl).href;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || Astro.url.origin)
+  .href;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/ico.png" />
+    <meta name="generator" content={Astro.generator} />
+
+    <ClientRouter />
+
+    <SEO
+      title={title}
+      titleTemplate="%s - MG Industrial Imports"
+      description={description}
+      canonical={canonicalURL}
+      charset="UTF-8"
+      openGraph={{
+        basic: {
+          title: `${title} - MG Industrial Imports`,
+          type: "website",
+          image: socialImageURL,
+        },
+        optional: {
+          description: description,
+          locale: "es_MX",
+          siteName: "MG Industrial Imports",
+        },
+        image: {
+          alt: "MG Industrial Imports",
+          width: 1200,
+          height: 630,
+        },
+      }}
+      twitter={{
+        card: "summary_large_image",
+        title: `${title} - MG Industrial Imports`,
+        description: description,
+        image: socialImageURL,
+      }}
+      extend={{
+        meta: [{ name: "theme-color", content: "#000000" }],
+      }}
+    />
+  </head>
+
+  <body
+    class="min-h-screen flex flex-col bg-white dark:bg-BgPrimary dark:text-white scroll-smooth transition-colors"
+  >
+    {showHeader && <Header />}
+    <main class="grow">
+      <slot />
+      <ScrollToTop client:load />
+    </main>
+    <Footer />
+  </body>
+</html>

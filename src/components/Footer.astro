@@ -1,0 +1,165 @@
+---
+import Container from "@components/shared/Container.astro";
+import { Image } from "astro:assets";
+import Logo from "@assets/images/logo.png";
+import { routes } from "@data/routes";
+import {
+  LuMapPin,
+  LuPhone,
+  LuMail,
+  LuInstagram,
+  LuFacebook,
+  LuYoutube,
+} from "react-icons/lu";
+import { FaWhatsapp } from "react-icons/fa";
+
+export const socials = [
+  { name: LuInstagram, path: "#" },
+  { name: LuFacebook, path: "#" },
+  { name: LuYoutube, path: "#" },
+];
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-BgPrimary border-t border-white/10 pt-16 md:pt-20 pb-10">
+  <Container className="space-y-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+      {/* Columna 1: Logo y Descripción */}
+      <div class="lg:col-span-1 space-y-6">
+        <a href="/" class="inline-block">
+          <Image
+            src={Logo}
+            alt="MG Industrial Logo"
+            class="h-18 w-auto object-contain"
+          />
+        </a>
+        <p class="text-sm leading-relaxed text-gray-300">
+          MG Industrial Imports somos distribuidores autorizados de diferentes
+          marcas líderes a nivel mundial.
+        </p>
+        <div class="flex gap-4">
+          {
+            socials.map((social) => (
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href={social.path}
+                class="w-10 h-10 border border-white/20 ease-in-out rounded-lg flex items-center justify-center text-gray-300 hover:text-white hover:border-white hover:bg-white/10 transition-all duration-300 hover:scale-110 hover:-translate-y-0.5 transform"
+              >
+                <social.name size={18} />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      {/* Columna 2: Navegación */}
+      <div>
+        <h4 class="text-lg font-semibold text-white mb-6">Navegación</h4>
+        <ul class="space-y-3">
+          {
+            routes.slice(0, 6).map((link) => (
+              <li>
+                <a
+                  href={link.path}
+                  class="text-gray-300 hover:text-white text-sm transition-colors duration-300 flex items-center gap-2 group"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-white/20 group-hover:bg-white transition-colors" />
+                  {link.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      {/* Columna 3: Productos (o enlaces adicionales) */}
+      <div>
+        <h4 class="text-lg font-semibold text-white mb-6">Productos</h4>
+        <ul class="space-y-3">
+          {
+            routes
+              .find((r) => r.name === "Productos")
+              ?.children?.slice(0, 5)
+              .map((child) => (
+                <li>
+                  <a
+                    href={child.path}
+                    class="text-gray-300 hover:text-white text-sm transition-colors duration-300 flex items-center gap-2 group"
+                  >
+                    <span class="w-1.5 h-1.5 rounded-full bg-white/20 group-hover:bg-white transition-colors" />
+                    {child.name}
+                  </a>
+                </li>
+              ))
+          }
+        </ul>
+      </div>
+
+      {/* Columna 4: Contacto */}
+      <div>
+        <h4 class="text-lg font-semibold text-white mb-6">Contacto</h4>
+        <ul class="space-y-4">
+          <li class="flex items-start gap-3">
+            <LuMapPin size={20} className="text-white mt-0.5 shrink-0" />
+            <a
+              href="https://maps.app.goo.gl/rhACToihkCEwHw5a8"
+              target="_blank"
+              class="text-gray-300 hover:text-white text-sm transition-colors leading-relaxed"
+            >
+              Pallas Atenea No. 358 Despacho 303, Contry, Monterrey, N.L.
+            </a>
+          </li>
+
+          <li class="flex items-center gap-3">
+            <FaWhatsapp size={18} className="text-white shrink-0" />
+            <a
+              href="https://wa.me/528119118368"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-gray-300 hover:text-white text-sm transition-colors"
+            >
+              +52 81 1911 8368
+            </a>
+          </li>
+          <li class="flex items-center gap-3">
+            <LuMail size={18} className="text-white shrink-0" />
+            <a
+              href="mailto:ventas@mg-industrial.com"
+              class="text-gray-300 hover:text-white text-sm transition-colors"
+            >
+              ventas@mg-industrial.com
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </Container>
+
+  <div class="border-t border-white/10 mt-12 bg-black/20">
+    <Container>
+      <div
+        class="flex flex-col md:flex-row justify-between items-center gap-4 py-6"
+      >
+        <p class="text-gray-400 text-xs">
+          © {currentYear} MG Industrial Imports. Todos los derechos reservados.
+        </p>
+        <div class="flex gap-6">
+          <a
+            href="#"
+            class="text-gray-400 hover:text-white text-xs transition-colors"
+          >
+            Política de Privacidad
+          </a>
+          <a
+            href="#"
+            class="text-gray-400 hover:text-white text-xs transition-colors"
+          >
+            Términos de Servicio
+          </a>
+        </div>
+      </div>
+    </Container>
+  </div>
+</footer>
