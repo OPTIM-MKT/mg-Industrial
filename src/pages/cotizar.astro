@@ -1,12 +1,109 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import StillWorking from "@components/shared/StillWorking.astro";
 import Container from "@components/shared/Container.astro";
+import TitleComponent from "@components/shared/TitleComponent.astro";
+import QuoteForm from "@components/quote/QuoteForm.astro";
+import { FaCheckCircle } from "react-icons/fa";
 import ContactBanner from "@components/ContactBanner.astro";
+
+const brands = [
+  "Axor",
+  "SEW Eurodrive",
+  "Danfoss",
+  "Leuze",
+  "Kinetrol",
+  "Anderson Instruments",
+  "Westcode",
+  "Magnetic",
+  "Lubriplate",
+];
+
+const industries = [
+  "Bebidas",
+  "Alimenticia",
+  "Cementera",
+  "Acerera",
+  "Fabricantes de equipo",
+];
 ---
 
-<Layout title="Cotizar">
-  <StillWorking />
+<Layout
+  title="Cotizar"
+  description="Solicita una cotización de nuestros productos industriales."
+>
+  <Container isPy16>
+    <div class="flex flex-col gap-12">
+      <TitleComponent title="Cotizar" />
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <!-- Columna Izquierda: Información -->
+        <div class="lg:col-span-5 space-y-8">
+          <div class="space-y-4">
+            <h2 class="text-2xl font-bold text-BgPrimary">
+              Distribuidores Autorizados
+            </h2>
+            <p class="text-blackMate leading-relaxed">
+              Estamos ubicados en <span class="font-semibold"
+                >Monterrey, N.L., México</span
+              > y somos distribuidores autorizados de marcas líderes a nivel mundial.
+            </p>
+            <p class="text-blackMate leading-relaxed">
+              Tenemos más de <span class="font-semibold text-primary"
+                >8 años</span
+              > de experiencia brindando servicio a todo tipo de industria en toda
+              la República Mexicana y Centroamérica.
+            </p>
+          </div>
+
+          <!-- Marcas -->
+          <div class="space-y-3">
+            <h3
+              class="font-bold text-lg text-BgPrimary border-l-4 border-primary pl-3"
+            >
+              Marcas que manejamos
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              {
+                brands.map((brand) => (
+                  <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium border border-gray-200">
+                    {brand}
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Industrias -->
+          <div class="space-y-3">
+            <h3
+              class="font-bold text-lg text-BgPrimary border-l-4 border-primary pl-3"
+            >
+              Industrias que atendemos
+            </h3>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {
+                industries.map((ind) => (
+                  <li class="flex items-center gap-2 text-gray-700">
+                    <FaCheckCircle className="text-primary text-sm shrink-0" />
+                    <span>{ind}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Formulario -->
+        <div class="lg:col-span-7">
+          <div
+            class="bg-gray-50 p-6 lg:p-10 rounded-2xl shadow-lg border border-gray-100"
+          >
+            <QuoteForm />
+          </div>
+        </div>
+      </div>
+    </div>
+  </Container>
+
   <ContactBanner />
-  <Container />
 </Layout>
