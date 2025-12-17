@@ -5,12 +5,21 @@ export const routes = [
     name: "Productos",
     path: "/productos",
     children: [
-      { name: "Reductores", path: "#" },
-      { name: "Motorreductores", path: "#" },
-      { name: "Motores", path: "#" },
-      { name: "Reductores industriales", path: "#" },
-      { name: "Accionamientos descentralizadoos / Mecatrónica", path: "#" },
-      { name: "Tecnología de variadores", path: "#" },
+      { name: "Reductores", path: "/productos/reductores" },
+      { name: "Motorreductores", path: "/productos/motorreductores" },
+      { name: "Motores", path: "/productos/motores" },
+      {
+        name: "Reductores industriales",
+        path: "/productos/reductores-industriales",
+      },
+      {
+        name: "Accionamientos descentralizados / Mecatrónica",
+        path: "/productos/accionamientos-desc-meca",
+      },
+      {
+        name: "Tecnología de variadores",
+        path: "/productos/tecnología-variadores",
+      },
     ],
   },
   { name: "Cotizar", path: "/cotizar" },

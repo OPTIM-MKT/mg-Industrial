@@ -1,11 +1,20 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import StillWorking from "@components/shared/StillWorking.astro";
 import Container from "@components/shared/Container.astro";
 import ContactBanner from "@components/ContactBanner.astro";
+import TitleComponent from "@components/shared/TitleComponent.astro";
+import ProductsCard from "@components/productos/ProductsCard.astro";
+
+import { getCollection } from "astro:content";
+const products = await getCollection("products");
 ---
 
 <Layout title="Productos">
-  <StillWorking />
+  <Container>
+    <TitleComponent title="Nuestros Productos" />
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
+      {products.map((product) => <ProductsCard product={product} />)}
+    </section>
+  </Container>
   <ContactBanner />
 </Layout>

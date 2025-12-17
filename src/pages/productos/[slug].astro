@@ -1,0 +1,302 @@
+---
+import ContactBanner from "@components/ContactBanner.astro";
+import ContentLayout from "@layouts/ContentLayout.astro";
+import Container from "@components/shared/Container.astro";
+import TitleComponent from "@components/shared/TitleComponent.astro";
+
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const products = await getCollection("products");
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+const { data, render } = product;
+const { Content } = await render();
+
+const currencyFormatter = new Intl.NumberFormat("es-MX", {
+  style: "currency",
+  currency: "MXN",
+  maximumFractionDigits: 0,
+});
+---
+
+<ContentLayout title={data.title} description={data.description}>
+  <Container className="py-12 md:py-20">
+    {/* Breadcrumb simple */}
+    <div class="mb-8 text-sm text-slate-400">
+      <a href="/productos" class="hover:text-gold transition-colors"
+        >Productos</a
+      >
+      <span class="mx-2">/</span>
+      <span class="text-white capitalize">{data.category}</span>
+    </div>
+
+    {/* Hero Section */}
+    <div class="grid lg:grid-cols-2 gap-12 items-start mb-20">
+      {/* Columna Izquierda: Imagen */}
+      <div
+        class="relative group rounded-lg overflow-hidden border border-white/10 bg-nightCore"
+      >
+        <div class="aspect-[4/3] bg-neutral-800">
+          {
+            data.image ? (
+              <img
+                src={data.image.src}
+                alt={data.title}
+                class="w-full h-full object-cover"
+                transition:name={`image-${product.slug}`}
+              />
+            ) : (
+              <div class="flex items-center justify-center h-full text-slate-500">
+                Sin imagen
+              </div>
+            )
+          }
+        </div>
+        {/* Badge Flotante */}
+        <div class="absolute top-4 left-4">
+          <span
+            class="bg-black/70 backdrop-blur-md text-white text-sm font-bold px-4 py-1.5 rounded-full border border-white/20 capitalize"
+          >
+            {data.category}
+          </span>
+        </div>
+      </div>
+
+      {/* Columna Derecha: Información Principal */}
+      <div class="space-y-6">
+        <div class="space-y-2">
+          <span class="text-gold font-bold tracking-wider text-sm uppercase"
+            >{data.brand}</span
+          >
+          <h1
+            class="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-white leading-tight"
+            transition:name={`title-${product.slug}`}
+          >
+            {data.title}
+          </h1>
+        </div>
+
+        <p
+          class="text-slate-400 text-lg leading-relaxed border-l-2 border-gold/50 pl-4"
+        >
+          {data.description}
+        </p>
+
+        {/* Specs Rápidos Grid */}
+        <div class="grid grid-cols-2 gap-4 py-6">
+          {
+            data.powerRange && (
+              <div class="bg-nightCore p-4 rounded border border-white/10">
+                <span class="block text-xs text-slate-500 mb-1">Potencia</span>
+                <span class="text-white font-medium">{data.powerRange}</span>
+              </div>
+            )
+          }
+          {
+            data.voltage && (
+              <div class="bg-nightCore p-4 rounded border border-white/10">
+                <span class="block text-xs text-slate-500 mb-1">Voltaje</span>
+                <span class="text-white font-medium">{data.voltage}</span>
+              </div>
+            )
+          }
+          {
+            data.mounting && (
+              <div class="bg-nightCore p-4 rounded border border-white/10">
+                <span class="block text-xs text-slate-500 mb-1">Montaje</span>
+                <span class="text-white font-medium">{data.mounting}</span>
+              </div>
+            )
+          }
+        </div>
+
+        {/* Acciones */}
+        <div class="flex flex-wrap gap-4 pt-4">
+          <a
+            href="#cotizar"
+            class="bg-gold text-black font-bold px-8 py-3 rounded hover:bg-white transition-colors"
+          >
+            Solicitar Cotización
+          </a>
+          {
+            data.datasheetLink && (
+              <a
+                href={data.datasheetLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="border border-white/20 text-white px-6 py-3 rounded hover:bg-white/10 transition-colors flex items-center gap-2"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" x2="12" y1="15" y2="3" />
+                </svg>
+                Datasheet
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </div>
+
+    {/* Section: Modelos Disponibles */}
+    {
+      data.models && data.models.length > 0 && (
+        <div class="mb-20">
+          <TitleComponent title="Modelos Disponibles" />
+          <div class="mt-8 overflow-x-auto bg-nightCore rounded-lg border border-white/10">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-white/10 bg-white/5">
+                  <th class="p-4 text-white font-bold text-sm">Modelo</th>
+                  <th class="p-4 text-white font-bold text-sm">Referencia</th>
+                  <th class="p-4 text-white font-bold text-sm">
+                    Especificaciones
+                  </th>
+                  <th class="p-4 text-white font-bold text-sm text-right">
+                    Precio Ref.
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/5">
+                {data.models.map((model) => (
+                  <tr class="hover:bg-white/5 transition-colors">
+                    <td class="p-4 text-gold font-medium">{model.name}</td>
+                    <td class="p-4 text-slate-400 font-mono text-sm">
+                      {model.partNumber || "-"}
+                    </td>
+                    <td class="p-4 text-slate-300 text-sm">
+                      {model.specs && (
+                        <ul class="list-disc list-inside marker:text-gold space-y-1">
+                          {model.specs.map((spec) => (
+                            <li>{spec}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </td>
+                    <td class="p-4 text-right">
+                      {model.price ? (
+                        <span class="text-white font-bold">
+                          {new Intl.NumberFormat("es-MX", {
+                            style: "currency",
+                            currency: model.currency || "MXN",
+                            maximumFractionDigits: 0,
+                          }).format(model.price)}
+                        </span>
+                      ) : (
+                        <span class="text-xs text-slate-500 uppercase tracking-widest">
+                          Consultar
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )
+    }
+
+    {/* Section: Detalles Técnicos & Aplicaciones (Grid) */}
+    <div class="grid md:grid-cols-2 gap-12 mb-20">
+      {/* Características */}
+      <div>
+        <h3
+          class="text-2xl font-serif font-bold text-white mb-6 flex items-center gap-3"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-6 h-6 text-gold"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            ><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg
+          >
+          Características Clave
+        </h3>
+        <ul class="space-y-4">
+          {
+            data.keyFeatures.map((feature) => (
+              <li class="flex items-start gap-3 text-slate-300">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
+                <span>{feature}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      {/* Aplicaciones */}
+      <div>
+        <h3
+          class="text-2xl font-serif font-bold text-white mb-6 flex items-center gap-3"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-6 h-6 text-gold"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            ><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"
+            ></path></svg
+          >
+          Aplicaciones Típicas
+        </h3>
+        {
+          data.applications && (
+            <ul class="space-y-4">
+              {data.applications.map((app) => (
+                <li class="flex items-start gap-3 text-slate-300">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-5 h-5 text-gold shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>{app}</span>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </div>
+
+    {/* Section: Contenido Detallado (Markdown) */}
+    <div
+      class="prose prose-invert prose-lg max-w-none prose-headings:font-serif prose-headings:text-gold prose-a:text-gold prose-strong:text-white mb-20"
+    >
+      <Content />
+    </div>
+  </Container>
+  <ContactBanner />
+</ContentLayout>
