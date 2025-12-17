@@ -17,32 +17,27 @@ export async function getStaticPaths() {
 const { product } = Astro.props;
 const { data, render } = product;
 const { Content } = await render();
-
-const currencyFormatter = new Intl.NumberFormat("es-MX", {
-  style: "currency",
-  currency: "MXN",
-  maximumFractionDigits: 0,
-});
 ---
 
 <ContentLayout title={data.title} description={data.description}>
   <Container className="py-12 md:py-20">
-    {/* Breadcrumb simple */}
-    <div class="mb-8 text-sm text-slate-400">
-      <a href="/productos" class="hover:text-gold transition-colors"
+    <div class="mb-8 text-sm text-gray-500">
+      <a
+        href="/productos"
+        class="hover:text-primary underline font-bold transition-colors"
         >Productos</a
       >
       <span class="mx-2">/</span>
-      <span class="text-white capitalize">{data.category}</span>
+      <span class="text-BgPrimary capitalize">{data.category}</span>
     </div>
 
     {/* Hero Section */}
     <div class="grid lg:grid-cols-2 gap-12 items-start mb-20">
       {/* Columna Izquierda: Imagen */}
       <div
-        class="relative group rounded-lg overflow-hidden border border-white/10 bg-nightCore"
+        class="relative group rounded-lg overflow-hidden border border-blackMate/10 bg-white"
       >
-        <div class="aspect-[4/3] bg-neutral-800">
+        <div class="aspect-[4/3] bg-gray-100">
           {
             data.image ? (
               <img
@@ -52,7 +47,7 @@ const currencyFormatter = new Intl.NumberFormat("es-MX", {
                 transition:name={`image-${product.slug}`}
               />
             ) : (
-              <div class="flex items-center justify-center h-full text-slate-500">
+              <div class="flex items-center justify-center h-full text-slate-400">
                 Sin imagen
               </div>
             )
@@ -61,7 +56,7 @@ const currencyFormatter = new Intl.NumberFormat("es-MX", {
         {/* Badge Flotante */}
         <div class="absolute top-4 left-4">
           <span
-            class="bg-black/70 backdrop-blur-md text-white text-sm font-bold px-4 py-1.5 rounded-full border border-white/20 capitalize"
+            class="bg-white/90 backdrop-blur-md text-BgPrimary text-sm font-bold px-4 py-1.5 rounded-full border border-blackMate/10 capitalize shadow-sm"
           >
             {data.category}
           </span>
@@ -71,11 +66,11 @@ const currencyFormatter = new Intl.NumberFormat("es-MX", {
       {/* Columna Derecha: Información Principal */}
       <div class="space-y-6">
         <div class="space-y-2">
-          <span class="text-gold font-bold tracking-wider text-sm uppercase"
+          <span class="text-primary font-bold tracking-wider text-sm uppercase"
             >{data.brand}</span
           >
           <h1
-            class="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-white leading-tight"
+            class="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-BgPrimary leading-tight"
             transition:name={`title-${product.slug}`}
           >
             {data.title}
@@ -83,7 +78,7 @@ const currencyFormatter = new Intl.NumberFormat("es-MX", {
         </div>
 
         <p
-          class="text-slate-400 text-lg leading-relaxed border-l-2 border-gold/50 pl-4"
+          class="text-gray-600 text-lg leading-relaxed border-l-2 border-primary/50 pl-4"
         >
           {data.description}
         </p>
@@ -92,25 +87,27 @@ const currencyFormatter = new Intl.NumberFormat("es-MX", {
         <div class="grid grid-cols-2 gap-4 py-6">
           {
             data.powerRange && (
-              <div class="bg-nightCore p-4 rounded border border-white/10">
-                <span class="block text-xs text-slate-500 mb-1">Potencia</span>
-                <span class="text-white font-medium">{data.powerRange}</span>
+              <div class="bg-gray-50 p-4 rounded border border-blackMate/10">
+                <span class="block text-xs text-gray-500 mb-1">Potencia</span>
+                <span class="text-BgPrimary font-medium">
+                  {data.powerRange}
+                </span>
               </div>
             )
           }
           {
             data.voltage && (
-              <div class="bg-nightCore p-4 rounded border border-white/10">
-                <span class="block text-xs text-slate-500 mb-1">Voltaje</span>
-                <span class="text-white font-medium">{data.voltage}</span>
+              <div class="bg-gray-50 p-4 rounded border border-blackMate/10">
+                <span class="block text-xs text-gray-500 mb-1">Voltaje</span>
+                <span class="text-BgPrimary font-medium">{data.voltage}</span>
               </div>
             )
           }
           {
             data.mounting && (
-              <div class="bg-nightCore p-4 rounded border border-white/10">
-                <span class="block text-xs text-slate-500 mb-1">Montaje</span>
-                <span class="text-white font-medium">{data.mounting}</span>
+              <div class="bg-gray-50 p-4 rounded border border-blackMate/10">
+                <span class="block text-xs text-gray-500 mb-1">Montaje</span>
+                <span class="text-BgPrimary font-medium">{data.mounting}</span>
               </div>
             )
           }
@@ -119,8 +116,8 @@ const currencyFormatter = new Intl.NumberFormat("es-MX", {
         {/* Acciones */}
         <div class="flex flex-wrap gap-4 pt-4">
           <a
-            href="#cotizar"
-            class="bg-gold text-black font-bold px-8 py-3 rounded hover:bg-white transition-colors"
+            href="/cotizar"
+            class="bg-primary text-white font-bold px-8 py-3 rounded hover:bg-blackMate transition-colors"
           >
             Solicitar Cotización
           </a>
@@ -130,7 +127,7 @@ const currencyFormatter = new Intl.NumberFormat("es-MX", {
                 href={data.datasheetLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="border border-white/20 text-white px-6 py-3 rounded hover:bg-white/10 transition-colors flex items-center gap-2"
+                class="border border-blackMate/20 text-BgPrimary px-6 py-3 rounded hover:bg-gray-50 transition-colors flex items-center gap-2"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -160,30 +157,32 @@ const currencyFormatter = new Intl.NumberFormat("es-MX", {
       data.models && data.models.length > 0 && (
         <div class="mb-20">
           <TitleComponent title="Modelos Disponibles" />
-          <div class="mt-8 overflow-x-auto bg-nightCore rounded-lg border border-white/10">
+          <div class="mt-8 overflow-x-auto bg-white rounded-lg border border-blackMate/10 shadow-sm">
             <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="border-b border-white/10 bg-white/5">
-                  <th class="p-4 text-white font-bold text-sm">Modelo</th>
-                  <th class="p-4 text-white font-bold text-sm">Referencia</th>
-                  <th class="p-4 text-white font-bold text-sm">
+                <tr class="border-b border-blackMate/10 bg-gray-50">
+                  <th class="p-4 text-BgPrimary font-bold text-sm">Modelo</th>
+                  <th class="p-4 text-BgPrimary font-bold text-sm">
+                    Referencia
+                  </th>
+                  <th class="p-4 text-BgPrimary font-bold text-sm">
                     Especificaciones
                   </th>
-                  <th class="p-4 text-white font-bold text-sm text-right">
-                    Precio Ref.
+                  <th class="p-4 text-BgPrimary font-bold text-sm text-right">
+                    Consulta
                   </th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-white/5">
+              <tbody class="divide-y divide-blackMate/5">
                 {data.models.map((model) => (
-                  <tr class="hover:bg-white/5 transition-colors">
-                    <td class="p-4 text-gold font-medium">{model.name}</td>
-                    <td class="p-4 text-slate-400 font-mono text-sm">
+                  <tr class="hover:bg-gray-50 transition-colors">
+                    <td class="p-4 text-primary font-medium">{model.name}</td>
+                    <td class="p-4 text-gray-500 font-mono text-sm">
                       {model.partNumber || "-"}
                     </td>
-                    <td class="p-4 text-slate-300 text-sm">
+                    <td class="p-4 text-gray-600 text-sm">
                       {model.specs && (
-                        <ul class="list-disc list-inside marker:text-gold space-y-1">
+                        <ul class="list-disc list-inside marker:text-primary space-y-1">
                           {model.specs.map((spec) => (
                             <li>{spec}</li>
                           ))}
@@ -192,7 +191,7 @@ const currencyFormatter = new Intl.NumberFormat("es-MX", {
                     </td>
                     <td class="p-4 text-right">
                       {model.price ? (
-                        <span class="text-white font-bold">
+                        <span class="text-BgPrimary font-bold">
                           {new Intl.NumberFormat("es-MX", {
                             style: "currency",
                             currency: model.currency || "MXN",
@@ -200,9 +199,12 @@ const currencyFormatter = new Intl.NumberFormat("es-MX", {
                           }).format(model.price)}
                         </span>
                       ) : (
-                        <span class="text-xs text-slate-500 uppercase tracking-widest">
+                        <a
+                          href="/contacto"
+                          class="text-xs font-bold underline text-blackMate hover:text-primary transition-colors uppercase tracking-widest"
+                        >
                           Consultar
-                        </span>
+                        </a>
                       )}
                     </td>
                   </tr>
@@ -219,11 +221,11 @@ const currencyFormatter = new Intl.NumberFormat("es-MX", {
       {/* Características */}
       <div>
         <h3
-          class="text-2xl font-serif font-bold text-white mb-6 flex items-center gap-3"
+          class="text-2xl font-serif font-bold text-BgPrimary mb-6 flex items-center gap-3"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            class="w-6 h-6 text-gold"
+            class="w-6 h-6 text-primary"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -237,8 +239,8 @@ const currencyFormatter = new Intl.NumberFormat("es-MX", {
         <ul class="space-y-4">
           {
             data.keyFeatures.map((feature) => (
-              <li class="flex items-start gap-3 text-slate-300">
-                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
+              <li class="flex items-start gap-3 text-gray-600">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
                 <span>{feature}</span>
               </li>
             ))
@@ -249,11 +251,11 @@ const currencyFormatter = new Intl.NumberFormat("es-MX", {
       {/* Aplicaciones */}
       <div>
         <h3
-          class="text-2xl font-serif font-bold text-white mb-6 flex items-center gap-3"
+          class="text-2xl font-serif font-bold text-BgPrimary mb-6 flex items-center gap-3"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            class="w-6 h-6 text-gold"
+            class="w-6 h-6 text-primary"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -269,10 +271,10 @@ const currencyFormatter = new Intl.NumberFormat("es-MX", {
           data.applications && (
             <ul class="space-y-4">
               {data.applications.map((app) => (
-                <li class="flex items-start gap-3 text-slate-300">
+                <li class="flex items-start gap-3 text-gray-600">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    class="w-5 h-5 text-gold shrink-0"
+                    class="w-5 h-5 text-primary shrink-0"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -293,7 +295,7 @@ const currencyFormatter = new Intl.NumberFormat("es-MX", {
 
     {/* Section: Contenido Detallado (Markdown) */}
     <div
-      class="prose prose-invert prose-lg max-w-none prose-headings:font-serif prose-headings:text-gold prose-a:text-gold prose-strong:text-white mb-20"
+      class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-primary prose-a:text-primary prose-strong:text-BgPrimary prose-p:text-gray-600 mb-20"
     >
       <Content />
     </div>

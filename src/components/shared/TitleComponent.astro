@@ -1,12 +1,14 @@
 ---
 interface Props {
   title: string;
+  body?: string;
 }
 
-const { title } = Astro.props;
+const { title, body } = Astro.props;
 ---
 
 <div class="flex flex-col items-center justify-center text-center">
-  <h1 class="text-4xl font-bold text-BgPrimary mb-2">{title}</h1>
-  <div class="w-sm h-1 bg-primary"></div>
+  <h1 class="text-4xl font-bold text-BgPrimary">{title}</h1>
+  {body && <p class="text-sm text-blackMate mt-1 mb-2">{body}</p>}
+  <div class="w-sm h-1 bg-primary mt-2"></div>
 </div>

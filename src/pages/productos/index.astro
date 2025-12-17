@@ -10,8 +10,11 @@ const products = await getCollection("products");
 ---
 
 <Layout title="Productos">
-  <Container>
-    <TitleComponent title="Nuestros Productos" />
+  <Container isPy16>
+    <TitleComponent
+      title="Nuestros Productos"
+      body="Conoce nuestros productos disponibles, solicita cotización o contactanos para más información."
+    />
     <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
       {products.map((product) => <ProductsCard product={product} />)}
     </section>
