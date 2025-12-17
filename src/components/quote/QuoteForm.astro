@@ -81,23 +81,18 @@
       />
     </div>
 
-    <!-- Industria (Opcional, pero útil) -->
+    <!-- Número de Serie -->
     <div class="flex flex-col gap-2">
-      <label for="industry" class="text-blackMate font-medium">Industria</label>
-      <select
-        id="industry"
-        name="industry"
-        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all bg-white"
+      <label for="serialNumber" class="text-blackMate font-medium"
+        >Número de Serie</label
       >
-        <option value="" disabled selected>Seleccione una opción</option>
-        <option value="Alimenticia">Alimenticia</option>
-        <option value="Bebidas">Bebidas</option>
-        <option value="Cementera">Cementera</option>
-        <option value="Acerera">Acerera</option>
-        <option value="Automotriz">Automotriz</option>
-        <option value="Fabricante de Equipo">Fabricante de Equipo</option>
-        <option value="Otra">Otra</option>
-      </select>
+      <input
+        type="text"
+        id="serialNumber"
+        name="serialNumber"
+        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+        placeholder="Ingrese el número de serie específico"
+      />
     </div>
   </div>
 
