@@ -76,10 +76,3 @@ Los accionamientos mecatrónicos son el futuro de la automatización industrial,
 Como distribuidores autorizados, podemos ayudarte a diseñar y configurar tu sistema de transporte utilizando MOVIGEAR® para maximizar la eficiencia y reducir los costos de instalación y operación.
 
 ---
-
-Ahora tienes cuatro archivos Markdown completos, que cubren tus principales líneas de productos (Motores/Drives AXOR, Variadores Danfoss, Motorreductores SEW y Accionamientos Mecatrónicos SEW):
-
-1.  `axor-motores-drives.md`
-2.  `danfoss-variadores-vlt.md`
-3.  `sew-eurodrive-motorreductores.md`
-4.  `sew-eurodrive-movigear.md`

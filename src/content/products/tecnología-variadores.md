@@ -84,12 +84,3 @@ La tecnología de variadores es esencial para la eficiencia energética y la pre
 Como distribuidor autorizado, te ayudamos a seleccionar si la solución más adecuada es un control centralizado (en armario) o un accionamiento descentralizado (como MOVIGEAR), ofreciendo la flexibilidad que tu industria necesita.
 
 ---
-
-Ahora tienes todos los archivos de contenido para las categorías que mencionaste, listos para ser consumidos por tu proyecto Astro:
-
-1.  **Motores:** `axor-motores-drives.md`
-2.  **Reductores:** `sew-eurodrive-reductores-estandar.md`
-3.  **Reductores Industriales:** `sew-eurodrive-reductores-industriales.md`
-4.  **Tecnología de Variadores:** `danfoss-variadores-vlt.md` y `sew-eurodrive-variadores-tecnologia.md`
-5.  **Accionamientos Descentralizados/Mecatrónicos:** `sew-eurodrive-movigear.md`
-6.  **Motorreductores:** `sew-eurodrive-motorreductores.md`

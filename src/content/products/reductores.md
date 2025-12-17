@@ -92,10 +92,3 @@ Las series R, K, S y F conforman el núcleo del sistema modular de SEW EURODRIVE
 Como distribuidores autorizados, nuestro servicio de asesoría se centra en calcular la relación de reducción (`$i$`), el par nominal (`$T_{N}$`) y el factor de servicio adecuado para garantizar que el reductor seleccionado cumpla o exceda las demandas de su máquina sin incurrir en costos innecesarios.
 
 ---
-
-Ahora tienes dos archivos separados para Reductores, diferenciados por su categoría y aplicación:
-
-1.  `sew-eurodrive-reductores-industriales.md` (`category: reductores-industriales`)
-2.  `sew-eurodrive-reductores-estandar.md` (`category: reductores`)
-
-¿Te gustaría que te muestre un ejemplo de cómo generar un listado de todas las categorías de productos que tienes ahora en tu sitio de Astro?

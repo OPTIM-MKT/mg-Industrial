@@ -84,11 +84,3 @@ La selección de un reductor industrial se basa en el **Par de Salida (Output To
 Contáctenos para una asesoría especializada en la selección del tamaño y diseño de su reductor industrial, considerando las especificaciones exactas de su aplicación en México y Centroamérica.
 
 ---
-
-Con esto, tienes un archivo de contenido para cada una de tus principales categorías de productos, todas utilizando el _schema_ ampliado en tu `config.ts`:
-
-1.  `axor-motores-drives.md` (`category: motores`)
-2.  `danfoss-variadores-vlt.md` (`category: variadores`)
-3.  `sew-eurodrive-motorreductores.md` (`category: motorreductores`)
-4.  `sew-eurodrive-movigear.md` (`category: accionamientos`)
-5.  `sew-eurodrive-reductores-industriales.md` (`category: reductores-industriales`)
