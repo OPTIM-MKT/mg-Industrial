@@ -1,5 +1,5 @@
 ---
-import Header from "@components/Header.astro";
+import Header from "@components/Header";
 import Footer from "@components/Footer.astro";
 import { ClientRouter } from "astro:transitions";
 import ScrollToTop from "@components/shared/ScrollTop";
@@ -73,7 +73,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || Astro.url.origin)
   <body
     class="min-h-screen flex flex-col bg-white dark:bg-BgPrimary dark:text-white scroll-smooth transition-colors"
   >
-    {showHeader && <Header />}
+    {showHeader && <Header client:load />}
     <main class="grow">
       <slot />
       <ScrollToTop client:load />
