@@ -11,10 +11,10 @@ const { body, body2, image } = quienesData;
       {/* Texto */}
       <div class="w-full md:w-1/2 space-y-6">
         <p class="text-base md:text-lg leading-relaxed text-blackMate">
-          {body}
+          <Fragment set:html={body} />
         </p>
         <p class="text-base md:text-lg leading-relaxed text-blackMate">
-          {body2}
+          <Fragment set:html={body2} />
         </p>
       </div>
 

@@ -3,7 +3,7 @@ import Slider from "@components/shared/Slider";
 
 interface HomeSliderProps {
   data: {
-    body: string;
+    body?: string;
     body2?: string;
   };
 }
