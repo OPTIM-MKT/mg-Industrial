@@ -1,13 +1,11 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import StillWorking from "@components/shared/StillWorking.astro";
-import Container from "@components/shared/Container.astro";
 import ContactBanner from "@components/ContactBanner.astro";
+import HomeSlider from "@components/home/HomeSlider";
+import { quienesData } from "@data/quienesData";
 ---
 
 <Layout title="Inicio">
-  <Container>
-    <StillWorking />
-  </Container>
+  <HomeSlider client:load data={quienesData} />
   <ContactBanner />
 </Layout>

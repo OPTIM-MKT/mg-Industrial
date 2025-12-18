@@ -3,7 +3,7 @@ export const contactoData = {
   address: "Pallas Atenea No. 358 Despacho 303, Contry, Monterrey, N.L.",
   locationUrl: "https://maps.app.goo.gl/rhACToihkCEwHw5a8",
   CP: "C.P. 64860",
-  Tels: [{ tel: "+52 (81) 8115-0040" }, { tel: "+52 8478-0720" }],
+  Tels: [{ tel: "+52 81 1911 8368" }],
   fax: "+52 (81) 8357-9241",
   email: "ventas@mg-industrial.com",
   embedMapUrl:
