@@ -1,6 +1,6 @@
 ---
 # --- 1. Identificación Básica ---
-title: "Motores, Drives y Servos AXOR"
+title: "Motores y Drives"
 description: "Amplia gama de servomotores brushless, drives y amplificadores D.C. de la marca AXOR, ideales para soluciones de movimiento precisas."
 image: "./images/motores.jpg" # Asegúrate de tener una imagen representativa de AXOR en tu carpeta 'assets'
 

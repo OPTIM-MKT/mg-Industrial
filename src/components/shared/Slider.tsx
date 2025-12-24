@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
 import { IoChevronBack, IoChevronForward } from "react-icons/io5";
@@ -36,6 +36,19 @@ const Slider: React.FC<SliderProps> = ({
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [titleAnimated, setTitleAnimated] = useState(true);
 
+  // Efecto para animar el título de rojo a blanco en cada cambio de slide
+  useEffect(() => {
+    // Iniciar con color primario (rojo)
+    setTitleAnimated(true);
+
+    // Después de 1 segundo, cambiar a blanco
+    const timer = setTimeout(() => {
+      setTitleAnimated(false);
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [activeSlideIndex]);
+
   if (!slides || slides.length === 0) {
     return (
       <div className="w-full h-svh flex items-center justify-center bg-gray-900">
@@ -65,10 +78,6 @@ const Slider: React.FC<SliderProps> = ({
         }}
         onSlideChange={(swiper) => {
           setActiveSlideIndex(swiper.realIndex);
-          setTitleAnimated(false);
-        }}
-        onSlideChangeTransitionEnd={() => {
-          setTimeout(() => setTitleAnimated(true), 100);
         }}
         className="h-full w-full"
       >

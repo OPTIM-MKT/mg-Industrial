@@ -1,6 +1,6 @@
 ---
 # --- 1. Identificación Básica ---
-title: "Motorreductores y Reductores SEW EURODRIVE"
+title: "Motorreductores de velocidad"
 description: "Distribuidor autorizado de las series modulares de reductores SEW (R, K, S, F, W), líderes en tecnología de accionamientos y eficiencia."
 image: "./images/motorreductores.jpg" # Imagen representativa de varias series de reductores
 category: "motorreductores" # Categoría definida en config.ts

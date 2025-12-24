@@ -35,6 +35,7 @@ const productsCollection = defineCollection({
         "accionamientos",
         "motorreductores",
         "reductores-industriales",
+        "sensores",
         "otros",
       ]),
       // ... (El resto de campos se mantienen igual)
