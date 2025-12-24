@@ -26,15 +26,15 @@
       />
     </div>
 
-    <!-- Empresa -->
+    <!-- Teléfono -->
     <div class="flex flex-col gap-2">
-      <label for="company" class="text-blackMate font-medium">Empresa</label>
+      <label for="phone" class="text-blackMate font-medium">Teléfono</label>
       <input
-        type="text"
-        id="company"
-        name="company"
+        type="tel"
+        id="phone"
+        name="phone"
         class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
-        placeholder="Nombre de su empresa"
+        placeholder="(55) 1234 5678"
         required
       />
     </div>
@@ -54,15 +54,15 @@
       />
     </div>
 
-    <!-- Teléfono -->
+    <!-- Empresa -->
     <div class="flex flex-col gap-2">
-      <label for="phone" class="text-blackMate font-medium">Teléfono</label>
+      <label for="company" class="text-blackMate font-medium">Empresa</label>
       <input
-        type="tel"
-        id="phone"
-        name="phone"
+        type="text"
+        id="company"
+        name="company"
         class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
-        placeholder="(55) 1234 5678"
+        placeholder="Nombre de su empresa"
         required
       />
     </div>
@@ -80,19 +80,214 @@
         placeholder="Monterrey, N.L."
       />
     </div>
+  </div>
 
-    <!-- Número de Serie -->
-    <div class="flex flex-col gap-2">
-      <label for="serialNumber" class="text-blackMate font-medium"
-        >Número de Serie</label
-      >
-      <input
-        type="text"
-        id="serialNumber"
-        name="serialNumber"
-        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
-        placeholder="Ingrese el número de serie específico"
-      />
+  <!-- Tipo de Cotización Selection -->
+  <div class="flex flex-col gap-3 mt-2">
+    <label class="text-blackMate font-medium text-lg">Tipo de Cotización</label>
+    <div class="flex gap-6">
+      <label class="inline-flex items-center cursor-pointer">
+        <input
+          type="radio"
+          name="quoteType"
+          value="replacement"
+          class="form-radio text-primary focus:ring-primary h-5 w-5"
+          checked
+        />
+        <span class="ml-2 text-gray-700">Reemplazo / Existente</span>
+      </label>
+      <label class="inline-flex items-center cursor-pointer">
+        <input
+          type="radio"
+          name="quoteType"
+          value="new"
+          class="form-radio text-primary focus:ring-primary h-5 w-5"
+        />
+        <span class="ml-2 text-gray-700">Nueva Aplicación</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Fields for Replacement / Existing -->
+  <div id="replacement-fields" class="transition-all duration-300 ease-in-out">
+    <div
+      class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 bg-gray-50 rounded-xl border border-gray-200"
+    >
+      <div class="flex flex-col gap-2 md:col-span-2">
+        <h3
+          class="text-lg font-bold text-blackMate mb-2 border-b pb-2 border-gray-200"
+        >
+          Datos del Equipo Existente
+        </h3>
+      </div>
+
+      <!-- Foto de placa -->
+      <div class="flex flex-col gap-2 md:col-span-2">
+        <label for="platePhoto" class="text-blackMate font-medium"
+          >Foto de la placa</label
+        >
+        <input
+          type="file"
+          id="platePhoto"
+          name="platePhoto"
+          accept="image/*"
+          class="w-full px-4 py-3 cursor-pointer bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary/10 file:text-primary hover:file:bg-primary/20"
+        />
+        <p class="text-xs text-gray-500">
+          Suba una foto clara de la placa de datos del equipo.
+        </p>
+      </div>
+
+      <!-- Modelo -->
+      <div class="flex flex-col gap-2">
+        <label for="model" class="text-blackMate font-medium">Modelo</label>
+        <input
+          type="text"
+          id="model"
+          name="model"
+          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+          placeholder="Ej. R-123-X"
+        />
+      </div>
+
+      <!-- Número de Serie -->
+      <div class="flex flex-col gap-2">
+        <label for="serialNumber" class="text-blackMate font-medium"
+          >Número de Serie</label
+        >
+        <input
+          type="text"
+          id="serialNumber"
+          name="serialNumber"
+          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+          placeholder="Ej. SN-987654321"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Fields for New Application -->
+  <div
+    id="new-app-fields"
+    class="hidden transition-all duration-300 ease-in-out"
+  >
+    <div
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6 bg-gray-50 rounded-xl border border-gray-200"
+    >
+      <div class="flex flex-col gap-2 md:col-span-2 lg:col-span-3">
+        <h3
+          class="text-lg font-bold text-blackMate mb-2 border-b pb-2 border-gray-200"
+        >
+          Especificaciones de Nueva Aplicación
+        </h3>
+      </div>
+
+      <!-- Tipo de reductor -->
+      <div class="flex flex-col gap-2 lg:col-span-3">
+        <label for="reducerType" class="text-blackMate font-medium"
+          >Tipo de reductor</label
+        >
+        <input
+          type="text"
+          id="reducerType"
+          name="reducerType"
+          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+          placeholder="Ej. Helicoidal, Sinfín corona..."
+        />
+      </div>
+
+      <!-- RPM Entrada -->
+      <div class="flex flex-col gap-2">
+        <label for="rpmIn" class="text-blackMate font-medium">RPM Entrada</label
+        >
+        <input
+          type="number"
+          id="rpmIn"
+          name="rpmIn"
+          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+          placeholder="Ej. 1750"
+        />
+      </div>
+
+      <!-- RPM Salida -->
+      <div class="flex flex-col gap-2">
+        <label for="rpmOut" class="text-blackMate font-medium">RPM Salida</label
+        >
+        <input
+          type="number"
+          id="rpmOut"
+          name="rpmOut"
+          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+          placeholder="Ej. 100"
+        />
+      </div>
+
+      <!-- Relación de Velocidad -->
+      <div class="flex flex-col gap-2">
+        <label for="velocityRatio" class="text-blackMate font-medium"
+          >Relación de velocidad</label
+        >
+        <input
+          type="text"
+          id="velocityRatio"
+          name="velocityRatio"
+          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+          placeholder="Ej. 15:1"
+        />
+      </div>
+
+      <!-- HP's -->
+      <div class="flex flex-col gap-2">
+        <label for="hp" class="text-blackMate font-medium">Potencia (HP)</label>
+        <input
+          type="number"
+          step="0.1"
+          id="hp"
+          name="hp"
+          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+          placeholder="Ej. 5 HP"
+        />
+      </div>
+
+      <!-- Voltaje -->
+      <div class="flex flex-col gap-2">
+        <label for="voltage" class="text-blackMate font-medium">Voltaje</label>
+        <input
+          type="text"
+          id="voltage"
+          name="voltage"
+          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+          placeholder="Ej. 220/440V"
+        />
+      </div>
+
+      <!-- Tipo de flecha -->
+      <div class="flex flex-col gap-2">
+        <label for="shaftType" class="text-blackMate font-medium"
+          >Tipo de flecha</label
+        >
+        <input
+          type="text"
+          id="shaftType"
+          name="shaftType"
+          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+          placeholder="Ej. Sólida, Hueca..."
+        />
+      </div>
+
+      <!-- Posición de montaje -->
+      <div class="flex flex-col gap-2 lg:col-span-3">
+        <label for="mountingPos" class="text-blackMate font-medium"
+          >Posición de montaje</label
+        >
+        <input
+          type="text"
+          id="mountingPos"
+          name="mountingPos"
+          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+          placeholder="Ej. Universal, M1, M4..."
+        />
+      </div>
     </div>
   </div>
 
@@ -112,8 +307,38 @@
 
   <button
     type="submit"
-    class="bg-BgPrimary text-white py-3 px-8 rounded-lg font-bold hover:bg-primary transition-colors duration-300 mt-2 self-start uppercase tracking-wider"
+    class="bg-BgPrimary cursor-pointer text-white py-3 px-8 rounded-lg font-bold hover:bg-primary transition-colors duration-300 mt-2 self-start uppercase tracking-wider"
   >
     Solicitar Cotización
   </button>
 </form>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const replacementRadio = document.querySelector(
+      'input[value="replacement"]'
+    ) as HTMLInputElement;
+    const newRadio = document.querySelector(
+      'input[value="new"]'
+    ) as HTMLInputElement;
+    const replacementFields = document.getElementById("replacement-fields");
+    const newAppFields = document.getElementById("new-app-fields");
+
+    function toggleFields() {
+      if (replacementRadio.checked) {
+        replacementFields?.classList.remove("hidden");
+        newAppFields?.classList.add("hidden");
+      } else {
+        replacementFields?.classList.add("hidden");
+        newAppFields?.classList.remove("hidden");
+      }
+    }
+
+    // Initial check
+    toggleFields();
+
+    // Event listeners
+    replacementRadio?.addEventListener("change", toggleFields);
+    newRadio?.addEventListener("change", toggleFields);
+  });
+</script>
