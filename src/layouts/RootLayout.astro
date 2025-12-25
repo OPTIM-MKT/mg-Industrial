@@ -15,8 +15,8 @@ interface Props {
 
 const {
   title,
-  description = "Déjanos hacerte la vida más fácil",
-  image = "/icon.ico",
+  description = "Distribuidores autorizados SEW-EURODRIVE en México. Motorreductores, motores y variadores industriales con asesoría técnica especializada.",
+  image = "/mgLogo.png",
   showHeader = true,
 } = Astro.props;
 
@@ -30,7 +30,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || Astro.url.origin)
 <html lang="es">
   <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/icon.ico" />
+    <link rel="icon" type="image/png" href="/mgLogo.png" />
     <meta name="generator" content={Astro.generator} />
 
     <ClientRouter />

@@ -9,7 +9,10 @@ import { getCollection } from "astro:content";
 const products = await getCollection("products");
 ---
 
-<Layout title="Productos">
+<Layout
+  title="Productos"
+  description="Motorreductores, reductores, motores, variadores, accionamientos descentralizados y drives SEW-EURODRIVE. Soluciones de accionamiento industrial para múltiples aplicaciones."
+>
   <Container isPy16>
     <TitleComponent
       title="Nuestros Productos"

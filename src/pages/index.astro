@@ -5,7 +5,10 @@ import HomeSlider from "@components/home/HomeSlider";
 import { quienesData } from "@data/quienesData";
 ---
 
-<Layout title="Inicio">
+<Layout
+  title="Inicio"
+  description="Distribuidores autorizados SEW-EURODRIVE en México. Motorreductores, motores y variadores industriales con asesoría técnica especializada."
+>
   <HomeSlider client:load data={quienesData} />
   <ContactBanner />
 </Layout>

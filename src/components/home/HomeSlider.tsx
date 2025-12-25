@@ -13,13 +13,13 @@ const HomeSlider: React.FC<HomeSliderProps> = ({ data }) => {
     {
       id: "quienes-1",
       title: "MG Industrial Imports",
-      body: "MG Industrial Imports somos distribuidores autorizados de diferentes marcas lideres a nivel mundial.",
+      body: "Distribuimos motorreductores SEW-EURODRIVE a todo México para aplicaciones industriales exigentes o cualquier necesidad",
       button: {
-        text: "Conócenos",
-        href: "/nosotros",
+        text: "Ver productos",
+        href: "/productos",
       },
       backgroundImage:
-        "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1920&auto=format&fit=crop",
+        "https://cdn.pixabay.com/photo/2017/03/02/12/16/gear-2111115_1280.jpg",
     },
     {
       id: "quienes-2",
@@ -35,13 +35,13 @@ const HomeSlider: React.FC<HomeSliderProps> = ({ data }) => {
     {
       id: "cotizar-3",
       title: "Cotiza tu Proyecto",
-      body: "Te ayudamos a seleccionar la solución ideal para tu operación. Atención rápida y asesoría técnica especializada.",
+      body: "Te ayudamos a seleccionar y configurar la solución de accionamiento ideal para tu operación, con asesoría técnica especializada y tiempos de respuesta rápidos.",
       button: {
-        text: "Solicitar Cotización",
+        text: "Cotización personalizada",
         href: "/cotizar",
       },
       backgroundImage:
-        "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?q=80&w=1920&auto=format&fit=crop",
+        "https://cdn.pixabay.com/photo/2019/08/09/20/08/worker-4395772_1280.jpg",
     },
     {
       id: "contacto-4",
