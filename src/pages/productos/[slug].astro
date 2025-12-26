@@ -17,10 +17,26 @@ export async function getStaticPaths() {
 const { product } = Astro.props;
 const { data, render } = product;
 const { Content } = await render();
+
+// --- LÓGICA DE AGRUPACIÓN ---
+// Si los modelos tienen "group", los organizamos por ese nombre.
+// Si no tienen, van al grupo "General".
+const groupedModels = data.models.reduce((acc, model) => {
+  const groupName = model.group || "Modelos Disponibles";
+  if (!acc[groupName]) {
+    acc[groupName] = [];
+  }
+  acc[groupName].push(model);
+  return acc;
+}, {});
+
+// Convertimos el objeto en un array para poder recorrerlo en el HTML
+const groups = Object.entries(groupedModels);
 ---
 
 <ContentLayout title={data.title} description={data.description}>
   <Container className="py-12 md:py-20">
+    {/* Breadcrumbs */}
     <div class="mb-8 text-sm text-gray-500">
       <a
         href="/productos"
@@ -121,7 +137,7 @@ const { Content } = await render();
           >
             Solicitar Cotización
           </a>
-          {
+          <!-- {
             data.datasheetLink && (
               <a
                 href={data.datasheetLink}
@@ -147,10 +163,11 @@ const { Content } = await render();
                 Datasheet
               </a>
             )
-          }
+          } -->
         </div>
       </div>
     </div>
+
     {/* Section: Contenido Detallado (Markdown) */}
     <div
       class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-primary prose-a:text-primary prose-strong:text-BgPrimary prose-p:text-gray-600 mb-20"
@@ -158,66 +175,105 @@ const { Content } = await render();
       <Content />
     </div>
 
-    {/* Section: Modelos Disponibles */}
+    {/* Section: Modelos Disponibles (AGRUPADOS) */}
     {
       data.models && data.models.length > 0 && (
-        <div class="mb-20">
-          <TitleComponent title="Modelos Disponibles" />
-          <div class="mt-8 overflow-x-auto bg-white rounded-lg border border-blackMate/10 shadow-sm">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="border-b border-blackMate/10 bg-gray-50">
-                  <th class="p-4 text-BgPrimary font-bold text-sm">Modelo</th>
-                  <th class="p-4 text-BgPrimary font-bold text-sm">
-                    Referencia
-                  </th>
-                  <th class="p-4 text-BgPrimary font-bold text-sm">
-                    Especificaciones
-                  </th>
-                  <th class="p-4 text-BgPrimary font-bold text-sm text-right">
-                    Consulta
-                  </th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-blackMate/5">
-                {data.models.map((model) => (
-                  <tr class="hover:bg-gray-50 transition-colors">
-                    <td class="p-4 text-primary font-medium">{model.name}</td>
-                    <td class="p-4 text-gray-500 font-mono text-sm">
-                      {model.partNumber || "-"}
-                    </td>
-                    <td class="p-4 text-gray-600 text-sm">
-                      {model.specs && (
-                        <ul class="list-disc list-inside marker:text-primary space-y-1">
-                          {model.specs.map((spec) => (
-                            <li>{spec}</li>
-                          ))}
-                        </ul>
-                      )}
-                    </td>
-                    <td class="p-4 text-right">
-                      {model.price ? (
-                        <span class="text-BgPrimary font-bold">
-                          {new Intl.NumberFormat("es-MX", {
-                            style: "currency",
-                            currency: model.currency || "MXN",
-                            maximumFractionDigits: 0,
-                          }).format(model.price)}
-                        </span>
-                      ) : (
-                        <a
-                          href="/contacto"
-                          class="text-xs font-bold underline text-blackMate hover:text-primary transition-colors uppercase tracking-widest"
-                        >
-                          Consultar
-                        </a>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+        <div class="mb-20 space-y-12">
+          <TitleComponent title="Modelos y Variantes" />
+
+          {/* Iteramos sobre cada GRUPO */}
+          {groups.map(([groupName, models]) => (
+            <div class="space-y-4">
+              {/* Título del Grupo (ej: Montaje en Pared) */}
+              <h3 class="text-xl font-bold text-BgPrimary border-b border-blackMate/10 pb-2">
+                {groupName}
+              </h3>
+
+              <div class="overflow-x-auto bg-white rounded-lg border border-blackMate/10 shadow-sm">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-blackMate/10 bg-gray-50">
+                      <th class="p-4 text-BgPrimary font-bold text-sm">
+                        Modelo / Software
+                      </th>
+                      <th class="p-4 text-BgPrimary font-bold text-sm">
+                        Referencia
+                      </th>
+                      <th class="p-4 text-BgPrimary font-bold text-sm">
+                        Especificaciones
+                      </th>
+                      <th class="p-4 text-BgPrimary font-bold text-sm text-right">
+                        Acción
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-blackMate/5">
+                    {models.map((model: any) => (
+                      <tr class="hover:bg-gray-50 transition-colors">
+                        <td class="p-4 text-primary font-medium">
+                          {model.name}
+                        </td>
+                        <td class="p-4 text-gray-500 font-mono text-sm">
+                          {model.partNumber || "-"}
+                        </td>
+                        <td class="p-4 text-gray-600 text-sm">
+                          {model.specs && (
+                            <ul class="list-disc list-inside marker:text-primary space-y-1">
+                              {model.specs.map((spec: string) => (
+                                <li>{spec}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </td>
+                        <td class="p-4 text-right">
+                          {/* Lógica: Si hay LINK -> Botón externo. Si hay PRECIO -> Precio. Si no -> Consultar */}
+                          {model.link ? (
+                            <a
+                              href={model.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="inline-flex items-center gap-1 text-xs font-bold text-white bg-primary px-3 py-2 rounded hover:bg-blackMate transition-colors uppercase tracking-wider"
+                            >
+                              Ver / Descargar
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                class="w-3 h-3"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              >
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                              </svg>
+                            </a>
+                          ) : model.price ? (
+                            <span class="text-BgPrimary font-bold">
+                              {new Intl.NumberFormat("es-MX", {
+                                style: "currency",
+                                currency: model.currency || "MXN",
+                                maximumFractionDigits: 0,
+                              }).format(model.price)}
+                            </span>
+                          ) : (
+                            <a
+                              href="/contacto"
+                              class="text-xs font-bold underline text-blackMate hover:text-primary transition-colors uppercase tracking-widest"
+                            >
+                              Consultar
+                            </a>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
         </div>
       )
     }

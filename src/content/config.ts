@@ -2,11 +2,15 @@ import { defineCollection, z } from "astro:content";
 
 // Define el schema para los modelos individuales
 const modelSchema = z.object({
-  name: z.string(), // Nombre específico del modelo (ej: VLT HVAC Drive FC 102)
-  partNumber: z.string().optional(), // Número de parte del fabricante (crucial para pedidos)
-  price: z.number().positive().optional(), // Precio (opcional, por si decides mostrarlo o usarlo internamente)
-  currency: z.enum(["USD", "MXN", "EUR"]).optional(), // Moneda del precio
-  specs: z.array(z.string()).optional(), // Especificaciones únicas del modelo (ej: IP66, 3HP, Filtro Armónico Integrado)
+  name: z.string(),
+  partNumber: z.string().optional(),
+  price: z.number().positive().optional(),
+  currency: z.enum(["USD", "MXN", "EUR"]).optional(),
+  specs: z.array(z.string()).optional(),
+
+  // --- NUEVOS CAMPOS AGREGADOS ---
+  group: z.string().optional(), // Para agrupar (ej: "Montaje en la pared")
+  link: z.string().url().optional(), // Para software o enlaces externos
 });
 
 const productsCollection = defineCollection({
@@ -20,25 +24,26 @@ const productsCollection = defineCollection({
         .max(160, "La descripción no debe exceder los 160 caracteres."),
       image: image().optional(),
 
-      // --- NUEVO CAMPO PARA MODELOS ESPECÍFICOS ---
+      // --- Lista de modelos (ahora soporta grupos y links) ---
       models: z
         .array(modelSchema)
         .min(1, "Debe haber al menos un modelo especificado."),
 
-      // --- 2. Información del Distribuidor/Marca (y el resto de campos) ---
+      // --- 2. Información del Distribuidor/Marca ---
       brand: z.string(),
       isFeatured: z.boolean().default(false),
       category: z.enum([
         "reductores",
         "motores",
-        "variadores", // Donde irían los convertidores de frecuencia
+        "variadores",
         "accionamientos",
         "motorreductores",
         "reductores-industriales",
         "sensores",
         "otros",
       ]),
-      // ... (El resto de campos se mantienen igual)
+
+      // --- 3. Detalles Técnicos ---
       applications: z.array(z.string()).optional(),
       keyFeatures: z.array(z.string()),
       powerRange: z.string().optional(),

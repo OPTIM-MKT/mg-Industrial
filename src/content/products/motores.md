@@ -1,106 +1,197 @@
 ---
 # --- 1. Identificación Básica ---
-title: "Motores y Drives"
-description: "Amplia gama de servomotores brushless, drives y amplificadores D.C. de la marca AXOR, ideales para soluciones de movimiento precisas."
-image: "./images/motores.jpg" # Asegúrate de tener una imagen representativa de AXOR en tu carpeta 'assets'
-
-# --- 2. Información del Distribuidor/Marca ---
-brand: "AXOR"
-category: "motores" # Usamos 'motores' como categoría principal para filtrar
+title: "Motores Eléctricos y Servomotores"
+description: "La fuerza motriz de la industria. Desde motores de CA estándar robustos y eficientes hasta servomotores de alta dinámica y precisión."
+image: "./images/motor.webp"
+category: "motores"
+brand: "SEW EURODRIVE"
 isFeatured: true
-pubDate: 2025-12-17
+pubDate: 2025-12-29
 isDraft: false
 
-# --- 3. Especificaciones Técnicas Clave (Generales de AXOR) ---
+# --- 2. Especificaciones Técnicas Clave (Generales) ---
 keyFeatures:
-  - "Control de movimiento de alta precisión y dinamismo."
-  - "Soluciones completas de Driver + Motor para integración simplificada."
-  - "Software de programación intuitivo para puesta en marcha."
-  - "Alta eficiencia y respuesta rápida para aplicaciones exigentes."
+  - "Sistema modular DR..: Millones de combinaciones posibles."
+  - "Eficiencia energética líder: Opciones IE3 e IE4 (LSPM)."
+  - "Tecnología de frenado segura y robusta (Frenos BE/BM)."
+  - "Diseños higiénicos y antiexplosivos certificados (ATEX)."
 
 applications:
-  - "Automatización Industrial (Pick and Place)"
-  - "Máquinas Herramienta (CNC)"
-  - "Robótica y Manipulación de Materiales"
-  - "Sistemas de Empaquetado y Envasado"
+  - "Accionamiento de bombas, ventiladores y cintas transportadoras."
+  - "Máquinas de envasado de alta velocidad (Servos)."
+  - "Entornos asépticos en industria farmacéutica y alimentaria."
+  - "Posicionamiento lineal preciso."
 
-powerRange: "Varía según el modelo (desde 50W hasta 10kW)"
-voltage: "24V D.C. hasta 3x400V A.C."
-mounting: "Brida estándar y montaje en panel DIN"
+powerRange: "0.09 kW hasta 225 kW (Motores CA) / Par pico hasta 600 Nm (Servos)"
+voltage: "220V - 690V (CA) / 400V - 460V (Servos)"
+mounting: "Patas (B3), Brida (B5/B14), Eje hueco."
 
-# --- 4. Recursos y Enlaces ---
-datasheetLink: "https://www.axor.com/catalogo-general.pdf" # Reemplaza con el enlace real
-brochureLink: "https://www.axor.com/folleto-servos.pdf" # Reemplaza con el enlace real
+# --- 3. Recursos y Enlaces ---
+datasheetLink: "https://www.sew-eurodrive.com/os/dud/?tab=documentation"
+brochureLink: "https://www.sew-eurodrive.com/products/motors/index.html"
 
-# --- 5. Listado de Productos (Models) ---
-# Cada elemento representa un subproducto o línea de producto que vendes.
+# --- 4. Listado de Productos agrupados ---
 models:
-  - name: "SERVOMOTORES BRUSHLESS"
-    partNumber: "AXOR-SM-SERIES"
+  # ==========================================
+  # GRUPO: Motores de CA (Asíncronos y Síncronos)
+  # ==========================================
+  - name: "Motores de CA DR.. y DT56 (1 velocidad)"
+    group: "Motores de CA"
+    partNumber: "SERIE-DR"
     specs:
       [
-        "Diseño compacto",
-        "Alto par en baja velocidad",
-        "Diversidad de opciones de encoder",
-      ]
-    # Nota: Los precios pueden omitirse aquí si solo quieres mostrar el catálogo.
-    # price: 0.00
-    # currency: "USD"
-
-  - name: "AMPLIFICADORES BRUSHLESS"
-    partNumber: "AXOR-DRIVE-SERIES"
-    specs:
-      [
-        "Control de par, velocidad y posición",
-        "Interfaces de comunicación industrial (EtherCAT, CANopen)",
-        "Funciones de seguridad integradas",
+        "El estándar mundial de modularidad (Serie DR..).",
+        "Disponibles en todas las clases de eficiencia (IE1 a IE4).",
+        "Diseño compacto y optimizado térmicamente.",
       ]
 
-  - name: "DRIVER + MOTOR (KITS INTEGRADOS)"
-    partNumber: "AXOR-KIT-SERIES"
+  - name: "Motores de polos conmutables DR (2 velocidades)"
+    group: "Motores de CA"
+    partNumber: "SERIE-DR-2SPEED"
     specs:
       [
-        "Solución 'plug and play'",
-        "Optimizado para aplicaciones de ejes múltiples",
-        "Ahorro de tiempo en cableado y configuración",
+        "Dos velocidades de funcionamiento fijas.",
+        "Cambio de velocidad simple mediante conmutación de polos.",
+        "Ideal para aplicaciones de transporte con marcha rápida/lenta.",
       ]
 
-  - name: "SERVOAMPLIFICADORES D.C."
-    partNumber: "AXOR-DCA-SERIES"
+  - name: "Motores DR..J con tecnología LSPM"
+    group: "Motores de CA"
+    partNumber: "SERIE-DRJ-LSPM"
     specs:
       [
-        "Control de alta dinámica",
-        "Ideal para sistemas de baja tensión (24V a 48V D.C.)",
-        "Utilizado en equipos móviles y portátiles",
+        "Line Start Permanent Magnet: Híbrido asíncrono/síncrono.",
+        "Velocidad constante bajo carga (sincronismo).",
+        "Eficiencia IE4 en el tamaño de un motor estándar.",
       ]
 
-  - name: "MOTORES D.C. (Corriente Continua)"
-    partNumber: "AXOR-DCM-SERIES"
+  - name: "Motores par DRM.."
+    group: "Motores de CA"
+    partNumber: "SERIE-DRM"
     specs:
       [
-        "Económicos y robustos",
-        "Amplio rango de potencias",
-        "Aplicaciones de velocidad constante y torque elevado",
+        "Diseñados para operar con el rotor bloqueado (par de retención).",
+        "Ideal para aplicaciones de tensado y pinzas.",
+        "Sustituye sistemas hidráulicos complejos.",
       ]
 
-  - name: "HERRAMIENTAS DE SOFTWARE"
-    partNumber: "AXOR-SW-TOOLS"
+  - name: "Motorreductores asépticos DAS.."
+    group: "Motores de CA"
+    partNumber: "SERIE-DAS"
     specs:
       [
-        "Software de configuración y diagnóstico",
-        "Interfaz gráfica intuitiva",
-        "Actualizaciones de firmware y librerías",
+        "Diseño higiénico sin aletas de refrigeración ni ventilador.",
+        "Superficie lisa para evitar acumulación de bacterias.",
+        "Protección IP66 e IP69K (lavado a alta presión).",
+      ]
+
+  - name: "Motores antiexplosivos EDR.."
+    group: "Motores de CA"
+    partNumber: "SERIE-EDR"
+    specs:
+      [
+        "Cumplimiento estricto de directivas ATEX e IECEx.",
+        "Seguridad para zonas 1/21 y 2/22 (Gas y Polvo).",
+        "Mismo rendimiento que la serie estándar.",
+      ]
+
+  # ==========================================
+  # GRUPO: Accesorios y Opciones (CON ENLACES)
+  # ==========================================
+  - name: "Frenos y sistemas de control de freno"
+    group: "Accesorios y opciones"
+    link: "https://www.sew-eurodrive.com.mx/productos/motores/motores_de_ca/accesorios_y_opciones/frenos_y_control_del_freno/frenos_y_control_del_freno.html"
+    partNumber: "ACC-BRAKES"
+    specs:
+      [
+        "Frenos de disco de seguridad (BE/BM) integrados.",
+        "Sistemas de rectificador para control rápido.",
+        "Desbloqueo manual opcional para mantenimiento.",
+      ]
+
+  - name: "Encoders y realimentación"
+    group: "Accesorios y opciones"
+    link: "https://www.sew-eurodrive.com.mx/productos/motores/motores_de_ca/accesorios_y_opciones/encoder/encoder.html"
+    partNumber: "ACC-ENCODER"
+    specs:
+      [
+        "Encoders incrementales y absolutos integrados.",
+        "Detección de velocidad y posición precisa.",
+        "Integración oculta bajo la tapa del ventilador.",
+      ]
+
+  # ==========================================
+  # GRUPO: Servomotores
+  # ==========================================
+  - name: "Servomotores síncronos CMP.. (High Dynamic)"
+    group: "Servomotores"
+    partNumber: "SERIE-CMP"
+    specs:
+      [
+        "Inercia del rotor muy baja para máxima dinámica.",
+        "Aceleraciones extremas para ciclos cortos.",
+        "Compactos y potentes.",
+      ]
+
+  - name: "Servomotores síncronos CM.. (High Inertia)"
+    group: "Servomotores"
+    partNumber: "SERIE-CM"
+    specs:
+      [
+        "Inercia media/alta para control de cargas pesadas.",
+        "Excelente calidad de regulación y marcha suave.",
+        "Ideal para mover grandes masas (eje. pórticos).",
+      ]
+
+  - name: "Servomotores CMDV (Accionamiento compacto)"
+    group: "Servomotores"
+    partNumber: "SERIE-CMDV"
+    specs:
+      [
+        "Integración compacta de servomotor.",
+        "Diseño encapsulado para aplicaciones específicas.",
+      ]
+
+  - name: "Servomotores asíncronos DRL.."
+    group: "Servomotores"
+    partNumber: "SERIE-DRL"
+    specs:
+      [
+        "Regulación dinámica basada en tecnología de jaula de ardilla.",
+        "Alta inercia intrínseca respecto al motor síncrono.",
+        "Puente entre el motor estándar y el servo puro.",
+      ]
+
+  # ==========================================
+  # GRUPO: Movimiento Lineal
+  # ==========================================
+  - name: "Motores Lineales Síncronos SL2"
+    group: "Movimiento línea"
+    partNumber: "SERIE-SL2"
+    specs:
+      [
+        "Accionamiento directo sin elementos de transmisión mecánica.",
+        "Velocidades de hasta 6 m/s con precisión micrométrica.",
+        "Sin desgaste mecánico (sin contacto).",
+      ]
+
+  - name: "Cilindros Eléctricos CMS.."
+    group: "Movimiento línea"
+    partNumber: "SERIE-CMS"
+    specs:
+      [
+        "Sustituto eficiente de cilindros neumáticos e hidráulicos.",
+        "Lubricación por baño de aceite de por vida.",
+        "Fácil integración con variadores SEW.",
       ]
 ---
 
-## Introducción a la Tecnología AXOR
+## Motores SEW: El corazón del movimiento
 
-AXOR se especializa en ofrecer soluciones completas de control de movimiento, desde el componente más básico hasta sistemas integrados de Driver + Motor. Nuestra experiencia como distribuidores autorizados nos permite asesorarle para elegir la combinación precisa que necesita su maquinaria.
+La gama de motores de **SEW EURODRIVE** es legendaria por su modularidad. No importa si necesitas un motor simple para una cinta transportadora o un servomotor de ultra-precisión para un robot delta; todo se basa en una plataforma coherente.
 
-### ¿Por qué elegir Servomotores y Drives AXOR?
+### Claves de la gama
 
-La precisión en el control de movimiento es fundamental en la automatización moderna. Los sistemas AXOR garantizan **altos niveles de dinamismo** y **repetibilidad**, lo que se traduce en mayor productividad y menor desperdicio en sus procesos industriales.
-
-### Servicio Post-Venta
-
-Como distribuidores en México y Centroamérica, no solo vendemos el producto, sino que ofrecemos la asesoría para la puesta en marcha, soporte técnico en la selección de refacciones, y asistencia en reparaciones, maximizando así la vida útil de su inversión.
+1.  **Serie DR.. (Motores CA):** Es el estándar global. Permite configurar millones de variantes (frenos, encoders, ventilación forzada, protección IP) sobre una base común.
+2.  **Serie CMP/CM (Servos):** Potencia concentrada. Los motores CMP son perfectos cuando la velocidad de reacción lo es todo (envasado, pick & place), mientras que los CM manejan cargas pesadas con suavidad.
+3.  **Seguridad y Ambiente:** Desde motores **EDR** para zonas explosivas hasta los motores **DAS** para la industria alimentaria que se pueden lavar con agua a presión.

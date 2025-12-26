@@ -1,103 +1,212 @@
 ---
 # --- 1. Identificación Básica ---
-title: "Motorreductores de velocidad"
-description: "Distribuidor autorizado de las series modulares de reductores SEW (R, K, S, F, W), líderes en tecnología de accionamientos y eficiencia."
-image: "./images/motorreductores.jpg" # Imagen representativa de varias series de reductores
-category: "motorreductores" # Categoría definida en config.ts
+title: "Motorreductores"
+description: "El sistema modular más completo del mercado. Combinación perfecta de reductores de fuerza y motores eficientes para cualquier arquitectura de máquina."
+image: "./images/motoRedu.webp"
+category: "motorreductores"
 brand: "SEW EURODRIVE"
 isFeatured: true
-pubDate: 2025-12-17
+pubDate: 2025-12-30
 isDraft: false
 
-# --- 2. Especificaciones Técnicas Clave (Generales de SEW) ---
+# --- 2. Especificaciones Técnicas Clave (Generales) ---
 keyFeatures:
-  - "Sistema Modular que permite miles de combinaciones."
-  - "Alta eficiencia, especialmente en las series R y F."
-  - "Amplio rango de par y velocidades."
-  - "Tecnología de accionamiento para aplicaciones estándar y servo."
+  - "Sistema modular: Millones de combinaciones de motor y reductor."
+  - "Alta densidad de potencia y larga vida útil."
+  - "Disponibles con motores de alta eficiencia (IE3 / IE4)."
+  - "Versiones especiales para higiene (Acero Inoxidable) y transporte aéreo."
 
 applications:
-  - "Transportadores (bandas y rodillos)."
-  - "Agitadores y Mezcladores."
-  - "Máquinas de embalaje y llenado."
-  - "Sistemas de elevación y grúas."
+  - "Cintas transportadoras y logística intralogística."
+  - "Agitadores y mezcladores en industria química."
+  - "Sistemas de monorraíl eléctrico (Aerovía)."
+  - "Aplicaciones de posicionamiento preciso (Servo)."
 
-powerRange: "Desde 0.12 kW hasta 200 kW"
-voltage: "230V / 460V (Motores estándar)"
-mounting: "Montaje en pie, brida, o con eje hueco"
+powerRange: "0.09 kW hasta 200 kW (Estándar)"
+voltage: "220V - 690V (Trifásico) / Opciones Monofásicas"
+mounting: "Patas, Brida, Eje Hueco, Brazo de Torsión."
 
-# --- 3. Recursos y Enlaces (Generales de SEW) ---
-datasheetLink: "https://www.sew-eurodrive.com/catalogo-general.pdf" # Reemplaza con el enlace real
-brochureLink: "https://www.sew-eurodrive.com/manual-de-seleccion-reductores.pdf" # Reemplaza con el enlace real
+# --- 3. Recursos y Enlaces ---
+datasheetLink: "https://www.sew-eurodrive.com/os/dud/?tab=documentation"
+brochureLink: "https://www.sew-eurodrive.com/products/gearmotors/index.html"
 
-# --- 4. Listado de Productos/Series Específicas (Models) ---
-# Cada elemento representa una serie geométrica de motorreductores.
+# --- 4. Listado de Productos agrupados ---
 models:
-  - name: "SERIE R (Helicoidal de Ejes Coaxiales)"
-    partNumber: "R-SERIES"
+  # ==========================================
+  # GRUPO: Estándar
+  # ==========================================
+  - name: "Motorreductor de engranajes cilíndricos R..DR.."
+    group: "Estándar"
+    partNumber: "SERIE-R-DR"
     specs:
       [
-        "Diseño de alta eficiencia para aplicaciones generales.",
-        "Relaciones de velocidad de hasta 1:200.",
-        "Geometría Colineal (ejes de entrada y salida alineados).",
-      ]
-    # price: 0.00
-    # currency: "USD"
-
-  - name: "SERIE K (Cónico-Helicoidal)"
-    partNumber: "K-SERIES"
-    specs:
-      [
-        "Alto par de salida en ángulo recto (90°).",
-        "Diseño robusto y compacto.",
-        "Ideal para transportadores pesados y agitadores.",
+        "El todoterreno robusto para pares altos.",
+        "Relaciones de transmisión óptimas para velocidad y par.",
+        "Montaje tradicional en pies o brida.",
       ]
 
-  - name: "SERIE F (Helicoidal de Ejes Paralelos)"
-    partNumber: "F-SERIES"
+  - name: "Motorreductor de ejes paralelos F..DR.."
+    group: "Estándar"
+    partNumber: "SERIE-F-DR"
     specs:
       [
-        "Diseño de bajo perfil, ideal para espacios reducidos.",
-        "Alta capacidad de carga radial.",
-        "Transmisión de fuerza directamente en línea o paralelo.",
+        "Diseño delgado ideal cuando el espacio es limitado.",
+        "Eje hueco pasante (montaje directo al eje de máquina).",
+        "Gran flexibilidad estructural.",
       ]
 
-  - name: "SERIE S (Tornillo Sin Fin - Corona Sin Fin)"
-    partNumber: "S-SERIES"
+  - name: "Motorreductor de grupo cónico K..DR.."
+    group: "Estándar"
+    partNumber: "SERIE-K-DR"
     specs:
       [
-        "Gran reducción de velocidad en una sola etapa.",
-        "Accionamiento silencioso y suave.",
-        "Alto par de auto-bloqueo (dependiendo de la relación).",
+        "Alta eficiencia (>96%) y bajo mantenimiento.",
+        "Engranaje angular de alto par sin desgaste.",
+        "Ideal para aplicaciones reversibles y dinámicas.",
       ]
 
-  - name: "SERIE W (Spiroplan®)"
-    partNumber: "W-SERIES"
+  - name: "Motorreductor de tornillo sin fin S..DR.."
+    group: "Estándar"
+    partNumber: "SERIE-S-DR"
     specs:
       [
-        "Reductores ligeros y económicos.",
-        "Carcasa de aluminio, ideales para aplicaciones pequeñas y medianas.",
-        "Engranaje Spiroplan® patentado.",
+        "Funcionamiento extremadamente silencioso.",
+        "Amortiguación de vibraciones gracias al tornillo sin fin.",
+        "Solución económica para sistemas de transporte simples.",
       ]
 
-  - name: "SERIE IG (Motorreductores Industriales)"
-    partNumber: "IG-SERIES"
+  - name: "Motorreductor SPIROPLAN® W..DR.."
+    group: "Estándar"
+    partNumber: "SERIE-W-DR"
     specs:
       [
-        "Reductores planetarios y de engranajes grandes para alta potencia.",
-        "Diseñados para condiciones extremas y servicio pesado.",
-        "Aplicaciones en minería, cemento y metalurgia.",
+        "Engranaje de ejes perpendiculares ligero y compacto.",
+        "Carcasa de aluminio y llenado de aceite de por vida.",
+        "Funcionamiento suave y silencioso.",
+      ]
+
+  # ==========================================
+  # GRUPO: De Aerovía (Monorraíl)
+  # ==========================================
+  - name: "Motorreductor para cargas ligeras HW"
+    group: "De Aerovía"
+    partNumber: "SERIE-HW"
+    specs:
+      [
+        "Específico para transportadores aéreos eléctricos (EMS).",
+        "Cumple con la directiva C1 (VDI 3643).",
+        "Diseño compacto para integrarse en el riel.",
+      ]
+
+  - name: "Motorreductor para grandes cargas HK"
+    group: "De Aerovía"
+    partNumber: "SERIE-HK"
+    specs:
+      [
+        "Para aplicaciones de carga pesada en suspensión.",
+        "Embrague integrado para desacople sencillo.",
+        "Alta eficiencia para reducir el consumo en sistemas móviles.",
+      ]
+
+  # ==========================================
+  # GRUPO: Servomotorreductores
+  # ==========================================
+  - name: "Servo Planetarios PS.F / PS.C (con motor CMP)"
+    group: "Servomotorreductores"
+    partNumber: "SERIE-PS-CMP"
+    specs:
+      [
+        "Precisión extrema con juego angular (backlash) mínimo.",
+        "Alta rigidez torsional para posicionamiento exacto.",
+        "Compactos y potentes.",
+      ]
+
+  - name: "Servo Cónicos BS.F (con motor CMP)"
+    group: "Servomotorreductores"
+    partNumber: "SERIE-BSF-CMP"
+    specs:
+      [
+        "Servo reductor angular de alto rendimiento.",
+        "Alternativa robusta a los planetarios en ángulo recto.",
+        "Interfaces de montaje flexibles.",
+      ]
+
+  - name: "Servo Cilíndricos R..CMP"
+    group: "Servomotorreductores"
+    partNumber: "SERIE-R-CMP"
+    specs:
+      [
+        "Combinación de la robustez de la Serie R con dinámica Servo.",
+        "Ideal para mover cargas pesadas con precisión.",
+      ]
+
+  - name: "Servo Ejes Paralelos F..CMP"
+    group: "Servomotorreductores"
+    partNumber: "SERIE-F-CMP"
+    specs:
+      [
+        "Ahorro de espacio en aplicaciones de posicionamiento.",
+        "Eje hueco para integración mecánica directa.",
+      ]
+
+  - name: "Servo Cónicos K..CMP"
+    group: "Servomotorreductores"
+    partNumber: "SERIE-K-CMP"
+    specs:
+      [
+        "Sin mantenimiento y alta dinámica.",
+        "Perfecto para movimientos cíclicos intensos.",
+      ]
+
+  - name: "Servo Tornillo sin fin S..CMP"
+    group: "Servomotorreductores"
+    partNumber: "SERIE-S-CMP"
+    specs:
+      [
+        "Amortiguación en aplicaciones servo (evita vibraciones).",
+        "Funcionamiento suave en posicionamiento.",
+      ]
+
+  - name: "Servo SPIROPLAN® W..CMP"
+    group: "Servomotorreductores"
+    partNumber: "SERIE-W-CMP"
+    specs:
+      [
+        "La solución servo más ligera y compacta.",
+        "Ideal para manipulación ligera y rápida.",
+      ]
+
+  # ==========================================
+  # GRUPO: De acero inoxidable
+  # ==========================================
+  - name: "Motorreductor Inoxidable Cilíndrico RES.."
+    group: "De acero inoxidable"
+    partNumber: "SERIE-RES"
+    specs:
+      [
+        "Carcasa totalmente de acero inoxidable de alta calidad.",
+        "Diseño higiénico para fácil limpieza (Hygienic Design).",
+        "Resistente a ácidos y alcalinos (Industria Alimentaria).",
+      ]
+
+  - name: "Motorreductor Inoxidable Cónico KES.."
+    group: "De acero inoxidable"
+    partNumber: "SERIE-KES"
+    specs:
+      [
+        "Versión angular en acero inoxidable.",
+        "Sin huecos ni retenedores de suciedad.",
+        "Protección IP69K disponible para lavado a alta presión.",
       ]
 ---
 
-## Introducción a la Tecnología de Accionamientos SEW EURODRIVE
+## La Combinación Perfecta: Motor + Reductor
 
-SEW EURODRIVE es un sinónimo de calidad y confiabilidad en la transmisión de potencia. Sus motorreductores modulares permiten a la industria seleccionar el tamaño, el par y la velocidad exactos que requiere su aplicación, garantizando la máxima eficiencia operativa.
+Los motorreductores de **SEW EURODRIVE** son la base de la automatización moderna. En lugar de comprar un motor y un reductor por separado y acoplarlos (lo que aumenta el riesgo y el tamaño), SEW ofrece unidades compactas donde el piñón del motor es parte integral del reductor.
 
-### El Sistema Modular SEW
+### Variedad para cada necesidad
 
-La fortaleza de SEW radica en su sistema modular. Esto significa que usted puede combinar reductores de las series R, K, S, F, W con una amplia gama de motores (motores asíncronos, servomotores, motores de eficiencia premium IE3) para crear una solución de accionamiento perfectamente adaptada a sus requerimientos.
-
-Como distribuidores autorizados en México y Centroamérica, te brindamos la asesoría necesaria para navegar por el extenso catálogo de SEW EURODRIVE y elegir el motorreductor óptimo para su planta.
-
----
+1.  **Estándar:** La legendaria Serie 7 (R, F, K, S) cubre el 80% de las necesidades industriales mundiales.
+2.  **Aerovía (HW/HK):** Diseñados específicamente para sistemas de transporte aéreo en la industria automotriz y logística.
+3.  **Servo:** Cuando la velocidad y la precisión son críticas, combinamos la mecánica robusta con la dinámica de los servomotores síncronos CMP.
+4.  **Inoxidable (RES/KES):** Soluciones definitivas para zonas húmedas, procesamiento de carne, lácteos y farmacéutica, eliminando el óxido para siempre.
