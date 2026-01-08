@@ -88,25 +88,25 @@ models:
   # ==========================================
   # GRUPO: Accesorios y Opciones (Estándar) - ENLACES
   # ==========================================
-  - name: "Sistema de montaje de eje hueco TorqLOC®"
-    group: "Accesorios y opciones"
-    link: "https://www.sew-eurodrive.com.mx/productos/reductores/reductores_estandar/accesorios_y_opciones/sistema_de_montaje_de_eje_hueco_torqloc/sistema_de_montaje_de_eje_hueco_torqloc.html"
-    specs:
-      [
-        "Montaje y desmontaje sencillo del reductor de eje hueco.",
-        "Evita la corrosión por contacto (fácil mantenimiento).",
-        "Permite el uso de ejes de cliente sin mecanizado de precisión.",
-      ]
+  # - name: "Sistema de montaje de eje hueco TorqLOC®"
+  #   group: "Accesorios y opciones"
+  #   link: "https://www.sew-eurodrive.com.mx/productos/reductores/reductores_estandar/accesorios_y_opciones/sistema_de_montaje_de_eje_hueco_torqloc/sistema_de_montaje_de_eje_hueco_torqloc.html"
+  #   specs:
+  #     [
+  #       "Montaje y desmontaje sencillo del reductor de eje hueco.",
+  #       "Evita la corrosión por contacto (fácil mantenimiento).",
+  #       "Permite el uso de ejes de cliente sin mecanizado de precisión.",
+  #     ]
 
-  - name: "Garantía Extendida (Langzeit-Gewährleistung)"
-    group: "Accesorios y opciones"
-    link: "https://www.sew-eurodrive.com.mx/productos/reductores/reductores_estandar/accesorios_y_opciones/langzeit_gewaehrleistung/langzeit_gewaehrleistung_1.html"
-    specs:
-      [
-        "Paquete de servicio y protección extendida.",
-        "Seguridad a largo plazo para su inversión.",
-        "Disponible bajo contrato CDS®.",
-      ]
+  # - name: "Garantía Extendida (Langzeit-Gewährleistung)"
+  #   group: "Accesorios y opciones"
+  #   link: "https://www.sew-eurodrive.com.mx/productos/reductores/reductores_estandar/accesorios_y_opciones/langzeit_gewaehrleistung/langzeit_gewaehrleistung_1.html"
+  #   specs:
+  #     [
+  #       "Paquete de servicio y protección extendida.",
+  #       "Seguridad a largo plazo para su inversión.",
+  #       "Disponible bajo contrato CDS®.",
+  #     ]
 
   # ==========================================
   # GRUPO: Servorreductores
@@ -147,14 +147,14 @@ models:
   # ==========================================
   # GRUPO: Accesorios y Opciones (Inoxidable) - ENLACES
   # ==========================================
-  - name: "Sistema de montaje TorqLOC® (Inoxidable)"
-    group: "Accesorios y opciones (Inoxidable)"
-    link: "https://www.sew-eurodrive.com.mx/productos/reductores/reductores_estandar/accesorios_y_opciones/sistema_de_montaje_de_eje_hueco_torqloc/sistema_de_montaje_de_eje_hueco_torqloc.html"
-    specs:
-      [
-        "Versión en acero inoxidable del sistema TorqLOC®.",
-        "Ideal para zonas húmedas o higiénicas.",
-      ]
+  # - name: "Sistema de montaje TorqLOC® (Inoxidable)"
+  #   group: "Accesorios y opciones (Inoxidable)"
+  #   link: "https://www.sew-eurodrive.com.mx/productos/reductores/reductores_estandar/accesorios_y_opciones/sistema_de_montaje_de_eje_hueco_torqloc/sistema_de_montaje_de_eje_hueco_torqloc.html"
+  #   specs:
+  #     [
+  #       "Versión en acero inoxidable del sistema TorqLOC®.",
+  #       "Ideal para zonas húmedas o higiénicas.",
+  #     ]
 ---
 
 ## Versatilidad y Robustez

@@ -21,6 +21,28 @@ import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaFax } from "react-icons/fa";
         class="w-full bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm"
       >
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Phone -->
+          <div class="flex gap-4 items-start">
+            <div
+              class="bg-white p-3 rounded-full shadow-sm text-primary shrink-0"
+            >
+              <FaPhoneAlt className="text-xl" />
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 class="font-bold text-lg text-BgPrimary">Teléfonos</h3>
+              {
+                contactoData.Tels.map((item) => (
+                  <a
+                    href={`tel:${item.tel.replace(/[^\d+]/g, "")}`}
+                    class="text-gray-600 hover:text-primary transition-colors block"
+                  >
+                    {item.tel}
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+
           <!-- Address -->
           <div class="flex gap-4 items-start">
             <div
@@ -45,30 +67,8 @@ import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaFax } from "react-icons/fa";
             </div>
           </div>
 
-          <!-- Phone -->
-          <div class="flex gap-4 items-start">
-            <div
-              class="bg-white p-3 rounded-full shadow-sm text-primary shrink-0"
-            >
-              <FaPhoneAlt className="text-xl" />
-            </div>
-            <div class="flex flex-col gap-1">
-              <h3 class="font-bold text-lg text-BgPrimary">Teléfonos</h3>
-              {
-                contactoData.Tels.map((item) => (
-                  <a
-                    href={`tel:${item.tel.replace(/[^\d+]/g, "")}`}
-                    class="text-gray-600 hover:text-primary transition-colors block"
-                  >
-                    {item.tel}
-                  </a>
-                ))
-              }
-            </div>
-          </div>
-
           <!-- Fax -->
-          {
+          <!-- {
             contactoData.fax && (
               <div class="flex gap-4 items-start">
                 <div class="bg-white p-3 rounded-full shadow-sm text-primary shrink-0">
@@ -80,7 +80,7 @@ import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaFax } from "react-icons/fa";
                 </div>
               </div>
             )
-          }
+          } -->
 
           <!-- Email -->
           <div class="flex gap-4 items-start">

@@ -98,27 +98,27 @@ models:
   # ==========================================
   # GRUPO: Accesorios y Opciones (CON ENLACES)
   # ==========================================
-  - name: "Frenos y sistemas de control de freno"
-    group: "Accesorios y opciones"
-    link: "https://www.sew-eurodrive.com.mx/productos/motores/motores_de_ca/accesorios_y_opciones/frenos_y_control_del_freno/frenos_y_control_del_freno.html"
-    partNumber: "ACC-BRAKES"
-    specs:
-      [
-        "Frenos de disco de seguridad (BE/BM) integrados.",
-        "Sistemas de rectificador para control rápido.",
-        "Desbloqueo manual opcional para mantenimiento.",
-      ]
+  # - name: "Frenos y sistemas de control de freno"
+  #   group: "Accesorios y opciones"
+  #   link: "https://www.sew-eurodrive.com.mx/productos/motores/motores_de_ca/accesorios_y_opciones/frenos_y_control_del_freno/frenos_y_control_del_freno.html"
+  #   partNumber: "ACC-BRAKES"
+  #   specs:
+  #     [
+  #       "Frenos de disco de seguridad (BE/BM) integrados.",
+  #       "Sistemas de rectificador para control rápido.",
+  #       "Desbloqueo manual opcional para mantenimiento.",
+  #     ]
 
-  - name: "Encoders y realimentación"
-    group: "Accesorios y opciones"
-    link: "https://www.sew-eurodrive.com.mx/productos/motores/motores_de_ca/accesorios_y_opciones/encoder/encoder.html"
-    partNumber: "ACC-ENCODER"
-    specs:
-      [
-        "Encoders incrementales y absolutos integrados.",
-        "Detección de velocidad y posición precisa.",
-        "Integración oculta bajo la tapa del ventilador.",
-      ]
+  # - name: "Encoders y realimentación"
+  #   group: "Accesorios y opciones"
+  #   link: "https://www.sew-eurodrive.com.mx/productos/motores/motores_de_ca/accesorios_y_opciones/encoder/encoder.html"
+  #   partNumber: "ACC-ENCODER"
+  #   specs:
+  #     [
+  #       "Encoders incrementales y absolutos integrados.",
+  #       "Detección de velocidad y posición precisa.",
+  #       "Integración oculta bajo la tapa del ventilador.",
+  #     ]
 
   # ==========================================
   # GRUPO: Servomotores

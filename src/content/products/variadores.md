@@ -2,7 +2,7 @@
 # --- 1. Identificación Básica ---
 title: "Tecnología de variadores"
 description: "Gama completa de variadores SEW EURODRIVE. Desde soluciones sencillas en armario hasta sistemas mecatrónicos descentralizados y software de ingeniería."
-image: "./images/variadores.jpg" # Asegúrate de tener esta imagen o ajusta la ruta
+image: "./images/variadores.webp" # Asegúrate de tener esta imagen o ajusta la ruta
 category: "variadores"
 brand: "SEW EURODRIVE"
 isFeatured: true
@@ -197,22 +197,22 @@ models:
       ]
 
   # --- GRUPO: Accesorios y opciones (Software) ---
-  - name: "Software de ingeniería MOVITOOLS® MotionStudio"
-    group: "Accesorios y opciones"
-    link: "https://www.sew-eurodrive.com.mx/productos/tecnologia_de_variadores/accesorios_y_opciones/software/software_de_ingenieria_movitools/software_de_ingenieria_movitools.html"
-    specs:
-      ["Herramienta integral para configuración, programación y diagnóstico."]
+  # - name: "Software de ingeniería MOVITOOLS® MotionStudio"
+  #   group: "Accesorios y opciones"
+  #   link: "https://www.sew-eurodrive.com.mx/productos/tecnologia_de_variadores/accesorios_y_opciones/software/software_de_ingenieria_movitools/software_de_ingenieria_movitools.html"
+  #   specs:
+  #     ["Herramienta integral para configuración, programación y diagnóstico."]
 
-  - name: "Software de planta MOVIVISION®"
-    group: "Accesorios y opciones"
-    link: "https://www.sew-eurodrive.com.mx/productos/tecnologia_de_variadores/accesorios_y_opciones/software/software_de_planta_movivision/software_de_planta_movivision.html"
-    specs:
-      ["Gestión centralizada de datos y parámetros para sistemas complejos."]
+  # - name: "Software de planta MOVIVISION®"
+  #   group: "Accesorios y opciones"
+  #   link: "https://www.sew-eurodrive.com.mx/productos/tecnologia_de_variadores/accesorios_y_opciones/software/software_de_planta_movivision/software_de_planta_movivision.html"
+  #   specs:
+  #     ["Gestión centralizada de datos y parámetros para sistemas complejos."]
 
-  - name: "Software LT Shell"
-    group: "Accesorios y opciones"
-    link: "https://www.sew-eurodrive.com.mx/productos/tecnologia_de_variadores/accesorios_y_opciones/software/software_lt_shell/software_lt_shell.html"
-    specs: ["Software sencillo para puesta en marcha de serie LTE-B y LTP-B."]
+  # - name: "Software LT Shell"
+  #   group: "Accesorios y opciones"
+  #   link: "https://www.sew-eurodrive.com.mx/productos/tecnologia_de_variadores/accesorios_y_opciones/software/software_lt_shell/software_lt_shell.html"
+  #   specs: ["Software sencillo para puesta en marcha de serie LTE-B y LTP-B."]
 ---
 
 ## Innovación en Control de Movimiento
