@@ -4,7 +4,7 @@ import Container from "@components/shared/Container.astro";
 import ContactForm from "@components/contact/ContactForm.astro";
 import TitleComponent from "@components/shared/TitleComponent.astro";
 import { contactoData } from "@data/contactoData";
-import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaFax } from "react-icons/fa";
+import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
 ---
 
 <Layout
@@ -20,12 +20,10 @@ import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaFax } from "react-icons/fa";
       <div
         class="w-full bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm"
       >
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           <!-- Phone -->
-          <div class="flex gap-4 items-start">
-            <div
-              class="bg-white p-3 rounded-full shadow-sm text-primary shrink-0"
-            >
+          <div class="flex flex-col items-center text-center gap-3">
+            <div class="bg-white p-3 rounded-full shadow-sm text-primary">
               <FaPhoneAlt className="text-xl" />
             </div>
             <div class="flex flex-col gap-1">
@@ -44,10 +42,8 @@ import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaFax } from "react-icons/fa";
           </div>
 
           <!-- Address -->
-          <div class="flex gap-4 items-start">
-            <div
-              class="bg-white p-3 rounded-full shadow-sm text-primary shrink-0"
-            >
+          <div class="flex flex-col items-center text-center gap-3">
+            <div class="bg-white p-3 rounded-full shadow-sm text-primary">
               <FaMapMarkerAlt className="text-xl" />
             </div>
             <div class="flex flex-col gap-1">
@@ -67,36 +63,23 @@ import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaFax } from "react-icons/fa";
             </div>
           </div>
 
-          <!-- Fax -->
-          <!-- {
-            contactoData.fax && (
-              <div class="flex gap-4 items-start">
-                <div class="bg-white p-3 rounded-full shadow-sm text-primary shrink-0">
-                  <FaFax className="text-xl" />
-                </div>
-                <div class="flex flex-col gap-1">
-                  <h3 class="font-bold text-lg text-BgPrimary">Fax</h3>
-                  <p class="text-gray-600">{contactoData.fax}</p>
-                </div>
-              </div>
-            )
-          } -->
-
           <!-- Email -->
-          <div class="flex gap-4 items-start">
-            <div
-              class="bg-white p-3 rounded-full shadow-sm text-primary shrink-0"
-            >
+          <div class="flex flex-col items-center text-center gap-3">
+            <div class="bg-white p-3 rounded-full shadow-sm text-primary">
               <FaEnvelope className="text-xl" />
             </div>
             <div class="flex flex-col gap-1">
               <h3 class="font-bold text-lg text-BgPrimary">Email</h3>
-              <a
-                href={`mailto:${contactoData.email}`}
-                class="text-gray-600 hover:text-primary transition-colors break-words"
-              >
-                {contactoData.email}
-              </a>
+              {
+                contactoData.email.map((item) => (
+                  <a
+                    href={`mailto:${item.email}`}
+                    class="text-gray-600 hover:text-primary transition-colors block"
+                  >
+                    {item.email}
+                  </a>
+                ))
+              }
             </div>
           </div>
         </div>
