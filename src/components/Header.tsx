@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { routes } from "../data/routes";
 import Container from "./shared/Container";
-import logo from "../assets/images/logo.png";
+import logo from "../assets/mgLogo.png";
 
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
