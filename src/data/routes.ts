@@ -1,6 +1,7 @@
 export const routes = [
   { name: "Inicio", path: "/" },
   { name: "Quienes somos", path: "/quienes-somos" },
+  { name: "Blogs", path: "/blogs" },
   {
     name: "Productos",
     path: "/productos",

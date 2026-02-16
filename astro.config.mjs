@@ -12,5 +12,5 @@ export default defineConfig({
   },
 
   integrations: [react()],
-  site: "https://mg-industrial.netlify.app",
+  site: "http://www.mg-industrial.com/",
 });

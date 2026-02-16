@@ -1,0 +1,131 @@
+---
+import ContactBanner from "@components/ContactBanner.astro";
+import ContentLayout from "@layouts/ContentLayout.astro";
+import Container from "@components/shared/Container.astro";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const blogs = await getCollection("blogs");
+  return blogs.map((blog) => ({
+    params: { slug: blog.slug },
+    props: { blog },
+  }));
+}
+
+const { blog } = Astro.props;
+const { data, render } = blog;
+const { Content } = await render();
+
+// Formateo de fecha para México
+const formattedDate = new Intl.DateTimeFormat("es-MX", {
+  day: "2-digit",
+  month: "long",
+  year: "numeric",
+}).format(data.pubDate);
+---
+
+<ContentLayout title={data.title} description={data.description}>
+  <Container className="py-12 md:py-20">
+    {/* Breadcrumbs Adaptados */}
+    <div class="mb-8 text-sm text-gray-500">
+      <a
+        href="/blogs"
+        class="hover:text-primary underline font-bold transition-colors">Blog</a
+      >
+      <span class="mx-2">/</span>
+      <span class="text-BgPrimary capitalize"
+        >{data.tags[0] || "Artículos"}</span
+      >
+    </div>
+
+    {/* Header del Blog */}
+    <div class="max-w-4xl mx-auto mb-12 text-center">
+      <div class="flex items-center justify-center gap-4 mb-4">
+        <span class="text-primary font-bold tracking-wider text-sm uppercase">
+          {data.author || "Equipo MG"}
+        </span>
+        <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+        <span class="text-gray-500 text-sm">{formattedDate}</span>
+      </div>
+
+      <h1
+        transition:name={`title-${blog.slug}`}
+        class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-BgPrimary leading-tight mb-6"
+      >
+        {data.title}
+      </h1>
+
+      {/* Tags */}
+      <div class="flex flex-wrap justify-center gap-2 mb-8">
+        {
+          data.tags.map((tag) => (
+            <span class="bg-gray-100 text-gray-600 text-xs font-bold px-3 py-1 rounded-full border border-blackMate/5">
+              #{tag}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+
+    {/* Imagen Destacada - Manteniendo el estilo de borde de productos */}
+    <div class="max-w-5xl mx-auto mb-16">
+      <div
+        class="relative rounded-xl overflow-hidden border border-blackMate/10 bg-white shadow-xl"
+      >
+        <div class="aspect-[21/9] bg-gray-100">
+          {
+            data.image ? (
+              <img
+                src={data.image.src}
+                alt={data.title}
+                class="w-full h-full object-cover"
+                transition:name={`image-${blog.slug}`}
+              />
+            ) : (
+              <div class="flex items-center justify-center h-full text-slate-400">
+                Imagen de referencia MG
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </div>
+
+    {/* Contenido del Artículo */}
+    <div class="max-w-3xl mx-auto">
+      <article
+        class="prose prose-lg md:prose-xl max-w-none
+               prose-headings:font-serif prose-headings:text-BgPrimary
+               prose-primary prose-a:text-primary prose-strong:text-BgPrimary
+               prose-p:text-gray-600 prose-img:rounded-xl
+               prose-blockquote:border-l-primary prose-blockquote:bg-gray-50
+               prose-blockquote:py-2 prose-blockquote:pr-4"
+      >
+        <Content />
+      </article>
+
+      {/* Footer del Blog: CTA Interno para MG */}
+      <div
+        class="mt-16 p-8 bg-gray-50 rounded-2xl border border-blackMate/5 flex flex-col md:flex-row items-center justify-between gap-6"
+      >
+        <div>
+          <h3 class="text-xl font-bold text-BgPrimary mb-2">
+            ¿Necesitas asesoría técnica?
+          </h3>
+          <p class="text-gray-600">
+            Optimiza tus procesos con los expertos de MG en México.
+          </p>
+        </div>
+        <a
+          href="/cotizar"
+          class="bg-primary text-white font-bold px-8 py-3 rounded hover:bg-blackMate transition-colors whitespace-nowrap"
+        >
+          Contactar un Especialista
+        </a>
+      </div>
+    </div>
+  </Container>
+
+  {/* Banner de contacto global */}
+  <ContactBanner />
+</ContentLayout>

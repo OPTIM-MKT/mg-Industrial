@@ -1,0 +1,26 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Container from "@components/shared/Container.astro";
+import ContactBanner from "@components/ContactBanner.astro";
+import TitleComponent from "@components/shared/TitleComponent.astro";
+import BlogsCard from "@components/blogs/BlogsCard.astro";
+
+import { getCollection } from "astro:content";
+const blogs = await getCollection("blogs");
+---
+
+<Layout
+  title="Blogs"
+  description="Expertos en transmisión de potencia. Encuentra artículos sobre selección de motores, variadores de frecuencia y soluciones para la industria mexicana."
+>
+  <Container isPy16>
+    <TitleComponent
+      title="Nuestros Blogs"
+      body="Compartimos nuestra experiencia como distribuidores autorizados SEW-EURODRIVE en México."
+    />
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
+      {blogs.map((blog) => <BlogsCard blog={blog} />)}
+    </section>
+  </Container>
+  <ContactBanner />
+</Layout>
