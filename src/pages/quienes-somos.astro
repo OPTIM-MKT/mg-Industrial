@@ -4,6 +4,7 @@ import Container from "@components/shared/Container.astro";
 import ContactBanner from "@components/ContactBanner.astro";
 import TitleComponent from "@components/shared/TitleComponent.astro";
 import AboutUs from "@components/quienes/AboutUs.astro";
+import sewLogo from "@assets/sewLogo.png";
 ---
 
 <Layout
@@ -11,7 +12,11 @@ import AboutUs from "@components/quienes/AboutUs.astro";
   description="Más de 20 años como distribuidores autorizados SEW-EURODRIVE en México. Asesoría técnica, soporte post-venta y soluciones industriales confiables."
 >
   <Container isPy16>
-    <TitleComponent title="Quiénes Somos" />
+    <TitleComponent
+      title="Quiénes Somos"
+      isLogo
+      logo={{ src: sewLogo.src, alt: "SEW-EURODRIVE" }}
+    />
     <AboutUs />
   </Container>
   <ContactBanner />

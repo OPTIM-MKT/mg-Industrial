@@ -3,6 +3,7 @@ import ContactBanner from "@components/ContactBanner.astro";
 import ContentLayout from "@layouts/ContentLayout.astro";
 import Container from "@components/shared/Container.astro";
 import TitleComponent from "@components/shared/TitleComponent.astro";
+import sewLogo from "@assets/sewLogo.png";
 
 import { getCollection } from "astro:content";
 
@@ -49,32 +50,50 @@ const groups = Object.entries(groupedModels);
 
     {/* Hero Section */}
     <div class="grid lg:grid-cols-2 gap-12 items-start mb-20">
-      {/* Columna Izquierda: Imagen */}
-      <div
-        class="relative group rounded-lg overflow-hidden border border-blackMate/10 bg-white"
-      >
-        <div class="aspect-[4/3] bg-gray-100">
-          {
-            data.image ? (
-              <img
-                src={data.image.src}
-                alt={data.title}
-                class="w-full h-full object-cover"
-                transition:name={`image-${product.slug}`}
-              />
-            ) : (
-              <div class="flex items-center justify-center h-full text-slate-400">
-                Sin imagen
-              </div>
-            )
-          }
+      {/* Columna Izquierda: Imagen + Logo */}
+      <div class="flex flex-col gap-4">
+        <div
+          class="relative group rounded-lg overflow-hidden border border-blackMate/10 bg-white"
+        >
+          <div class="aspect-[4/3] bg-gray-100">
+            {
+              data.image ? (
+                <img
+                  src={data.image.src}
+                  alt={data.title}
+                  class="w-full h-full object-cover"
+                  transition:name={`image-${product.slug}`}
+                />
+              ) : (
+                <div class="flex items-center justify-center h-full text-slate-400">
+                  Sin imagen
+                </div>
+              )
+            }
+          </div>
+          {/* Badge Flotante */}
+          <div class="absolute top-4 left-4">
+            <span
+              class="bg-white/90 backdrop-blur-md text-BgPrimary text-sm font-bold px-4 py-1.5 rounded-full border border-blackMate/10 capitalize shadow-sm"
+            >
+              {data.category}
+            </span>
+          </div>
         </div>
-        {/* Badge Flotante */}
-        <div class="absolute top-4 left-4">
+
+        {/* Logo SEW - Distribuidor Autorizado */}
+        <div
+          class="flex items-center justify-center gap-3 py-3 px-4 bg-gray-50 rounded border border-blackMate/10"
+        >
+          <img
+            src={sewLogo.src}
+            alt="SEW-EURODRIVE"
+            class="h-8 w-auto object-contain"
+          />
           <span
-            class="bg-white/90 backdrop-blur-md text-BgPrimary text-sm font-bold px-4 py-1.5 rounded-full border border-blackMate/10 capitalize shadow-sm"
+            class="text-xs font-semibold tracking-wider uppercase text-primary"
           >
-            {data.category}
+            Distribuidor Autorizado
           </span>
         </div>
       </div>

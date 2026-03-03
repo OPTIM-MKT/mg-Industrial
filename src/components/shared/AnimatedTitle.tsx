@@ -4,12 +4,19 @@ interface Props {
   title: string;
   body?: string;
   align?: "left" | "center" | "right";
+  isLogo?: boolean;
+  logo?: {
+    src: string;
+    alt: string;
+  };
 }
 
 export default function AnimatedTitle({
   title,
   body,
   align = "center",
+  isLogo = false,
+  logo,
 }: Props) {
   const alignClass =
     align === "left"
@@ -20,6 +27,25 @@ export default function AnimatedTitle({
 
   return (
     <div className={`flex flex-col justify-center ${alignClass}`}>
+      {/* Logo distribuidor oficial */}
+      {isLogo && logo && (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.15, ease: "easeOut" }}
+          className="flex flex-col items-center gap-0.5 mt-2"
+        >
+          <img
+            src={logo.src}
+            alt={logo.alt}
+            className="h-10 w-auto object-contain"
+          />
+          <span className="text-[10px] font-semibold tracking-wide uppercase text-primary">
+            Distribuidor autorizado
+          </span>
+        </motion.div>
+      )}
       <motion.h1
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}

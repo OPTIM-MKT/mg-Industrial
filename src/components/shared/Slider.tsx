@@ -16,6 +16,10 @@ interface SlideData {
     text: string;
     href: string;
   };
+  logo?: {
+    src: string;
+    alt: string;
+  };
   backgroundImage?: string;
   backgroundColor?: string;
 }
@@ -31,7 +35,7 @@ const Slider: React.FC<SliderProps> = ({
   slides,
   autoplay = true,
   autoplayDelay = 4000,
-  primaryColor = "#de0000",
+  primaryColor = "#c82e33",
 }) => {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [titleAnimated, setTitleAnimated] = useState(true);
@@ -95,13 +99,21 @@ const Slider: React.FC<SliderProps> = ({
               }}
             >
               {/* Overlay oscuro para mejorar legibilidad - Aumentado a 60% */}
-              <div className="absolute inset-0 bg-black/60" />
+              <div className="absolute inset-0 bg-black/80" />
 
               {/* Contenido del slide */}
-              <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-8 md:px-12 text-center">
+              <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-8 md:px-12 text-center flex flex-col items-center">
+                {/* Logo del slide */}
+                {slide.logo && (
+                  <img
+                    src={slide.logo.src}
+                    alt={slide.logo.alt}
+                    className="w-20 h-20 md:w-32 md:h-32 object-contain drop-shadow-lg"
+                  />
+                )}
                 {/* Título con animación */}
                 <h1
-                  className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 transition-colors duration-1000 ease-in-out"
+                  className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 transition-colors duration-1000 ease-in-out"
                   style={{
                     color:
                       index === activeSlideIndex && titleAnimated

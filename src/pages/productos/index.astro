@@ -4,6 +4,7 @@ import Container from "@components/shared/Container.astro";
 import ContactBanner from "@components/ContactBanner.astro";
 import TitleComponent from "@components/shared/TitleComponent.astro";
 import ProductsCard from "@components/productos/ProductsCard.astro";
+import sewLogo from "@assets/sewLogo.png";
 
 import { getCollection } from "astro:content";
 const products = await getCollection("products");
@@ -17,6 +18,8 @@ const products = await getCollection("products");
     <TitleComponent
       title="Nuestros Productos"
       body="Conoce nuestros productos disponibles, solicita cotización o contactanos para más información."
+      isLogo
+      logo={{ src: sewLogo.src, alt: "SEW-EURODRIVE" }}
     />
     <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
       {products.map((product) => <ProductsCard product={product} />)}

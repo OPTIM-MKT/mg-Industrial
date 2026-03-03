@@ -5,9 +5,21 @@ interface Props {
   title: string;
   body?: string;
   align?: "left" | "center" | "right";
+  isLogo?: boolean;
+  logo?: {
+    src: string;
+    alt: string;
+  };
 }
 
-const { title, body, align = "center" } = Astro.props;
+const { title, body, align = "center", isLogo = false, logo } = Astro.props;
 ---
 
-<AnimatedTitle client:visible title={title} body={body} align={align} />
+<AnimatedTitle
+  client:visible
+  title={title}
+  body={body}
+  align={align}
+  isLogo={isLogo}
+  logo={logo}
+/>

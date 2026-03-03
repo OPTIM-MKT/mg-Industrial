@@ -5,6 +5,7 @@ import TitleComponent from "@components/shared/TitleComponent.astro";
 import QuoteForm from "@components/quote/QuoteForm.astro";
 import { FaCheckCircle } from "react-icons/fa";
 import ContactBanner from "@components/ContactBanner.astro";
+import sewLogo from "@assets/sewLogo.png";
 
 const brands = [
   // "Axor",
@@ -33,7 +34,11 @@ const industries = [
 >
   <Container isPy16>
     <div class="flex flex-col gap-12">
-      <TitleComponent title="Cotizar" />
+      <TitleComponent
+        title="Cotizar"
+        isLogo
+        logo={{ src: sewLogo.src, alt: "SEW-EURODRIVE" }}
+      />
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
         <!-- Columna Izquierda: Información -->

@@ -4,6 +4,7 @@ import Container from "@components/shared/Container.astro";
 import ContactBanner from "@components/ContactBanner.astro";
 import TitleComponent from "@components/shared/TitleComponent.astro";
 import BlogsCard from "@components/blogs/BlogsCard.astro";
+import sewLogo from "@assets/sewLogo.png";
 
 import { getCollection } from "astro:content";
 const blogs = await getCollection("blogs");
@@ -16,7 +17,9 @@ const blogs = await getCollection("blogs");
   <Container isPy16>
     <TitleComponent
       title="Nuestros Blogs"
-      body="Compartimos nuestra experiencia como distribuidores autorizados SEW-EURODRIVE en México."
+      isLogo
+      logo={{ src: sewLogo.src, alt: "SEW-EURODRIVE" }}
+      body="Compartimos nuestra experiencia en México, como distribuidores autorizados SEW-EURODRIVE"
     />
     <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
       {blogs.map((blog) => <BlogsCard blog={blog} />)}

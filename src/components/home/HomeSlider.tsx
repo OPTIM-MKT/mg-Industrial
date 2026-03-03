@@ -1,5 +1,6 @@
 import React from "react";
 import Slider from "@components/shared/Slider";
+import sewLogoSrc from "@assets/sewLogo.png";
 
 interface HomeSliderProps {
   data: {
@@ -12,6 +13,7 @@ const HomeSlider: React.FC<HomeSliderProps> = ({ data }) => {
   const slides = [
     {
       id: "quienes-1",
+      logo: { src: sewLogoSrc.src, alt: "SEW-EURODRIVE" },
       title: "MG Industrial Imports",
       body: "Distribuimos motorreductores SEW-EURODRIVE a todo México para aplicaciones industriales exigentes o cualquier necesidad",
       button: {
@@ -23,6 +25,7 @@ const HomeSlider: React.FC<HomeSliderProps> = ({ data }) => {
     },
     {
       id: "quienes-2",
+      logo: { src: sewLogoSrc.src, alt: "SEW-EURODRIVE" },
       title: "Soluciones Industriales",
       body: "Nuestro servicio ofrece desde la asesoria para seleccionar el producto adecuado a tus necesidades.",
       button: {
@@ -34,6 +37,7 @@ const HomeSlider: React.FC<HomeSliderProps> = ({ data }) => {
     },
     {
       id: "cotizar-3",
+      logo: { src: sewLogoSrc.src, alt: "SEW-EURODRIVE" },
       title: "Cotiza tu Proyecto",
       body: "Te ayudamos a seleccionar y configurar la solución de accionamiento ideal para tu operación, con asesoría técnica especializada y tiempos de respuesta rápidos.",
       button: {
@@ -45,6 +49,7 @@ const HomeSlider: React.FC<HomeSliderProps> = ({ data }) => {
     },
     {
       id: "contacto-4",
+      logo: { src: sewLogoSrc.src, alt: "SEW-EURODRIVE" },
       title: "Hablemos",
       body: "¿Tienes dudas o necesitas soporte? Nuestro equipo está listo para ayudarte en todo momento.",
       button: {
@@ -61,7 +66,7 @@ const HomeSlider: React.FC<HomeSliderProps> = ({ data }) => {
       slides={slides}
       autoplay
       autoplayDelay={4000}
-      primaryColor="#de0000"
+      primaryColor="#c82e33"
     />
   );
 };

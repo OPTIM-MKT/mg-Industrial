@@ -5,6 +5,7 @@ import ContactForm from "@components/contact/ContactForm.astro";
 import TitleComponent from "@components/shared/TitleComponent.astro";
 import { contactoData } from "@data/contactoData";
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
+import sewLogo from "@assets/sewLogo.png";
 ---
 
 <Layout
@@ -14,7 +15,11 @@ import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
   <Container isPy16>
     <div class="flex flex-col gap-12 lg:gap-16">
       <!-- TITLE -->
-      <TitleComponent title="Contacto" />
+      <TitleComponent
+        title="Contacto"
+        isLogo
+        logo={{ src: sewLogo.src, alt: "SEW-EURODRIVE" }}
+      />
 
       <!-- INFO SECTION (Horizontal)-->
       <div
