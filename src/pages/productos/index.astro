@@ -21,9 +21,81 @@ const products = await getCollection("products");
       isLogo
       logo={{ src: sewLogo.src, alt: "SEW-EURODRIVE" }}
     />
-    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
-      {products.map((product) => <ProductsCard product={product} />)}
+    <div class="flex flex-wrap justify-center gap-4 mt-8">
+      <button 
+        id="filter-sew" 
+        class="px-6 py-2.5 rounded-lg font-medium transition-all duration-300 transform hover:scale-105 active:scale-95 bg-primary text-white shadow-lg"
+      >
+        SEW-EURODRIVE
+      </button>
+      <button 
+        id="filter-otros" 
+        class="px-6 py-2.5 rounded-lg font-medium transition-all duration-300 transform hover:scale-105 active:scale-95 bg-gray-200 text-gray-700 hover:bg-gray-300 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+      >
+        Otros Productos
+      </button>
+    </div>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12" id="products-grid">
+      {products.map((product) => (
+        <div class="product-item" data-brand={product.data.brand}>
+          <ProductsCard product={product} />
+        </div>
+      ))}
     </section>
   </Container>
   <ContactBanner />
+
+  <script>
+    const setupFilters = () => {
+      const btnSew = document.getElementById('filter-sew');
+      const btnOtros = document.getElementById('filter-otros');
+      const items = document.querySelectorAll('.product-item');
+
+      if (!btnSew || !btnOtros) return;
+
+      /** @param {'sew' | 'otros'} type */
+      const filterProducts = (type) => {
+        items.forEach((item) => {
+          const el = item as HTMLElement;
+          const brand = el.dataset.brand?.toUpperCase() || '';
+          const isSew = brand.includes('SEW');
+          
+          if (type === 'sew') {
+            if (isSew) el.classList.remove('hidden');
+            else el.classList.add('hidden');
+          } else {
+            if (!isSew) el.classList.remove('hidden');
+            else el.classList.add('hidden');
+          }
+        });
+      };
+
+      btnSew.addEventListener('click', () => {
+        btnSew.classList.add('bg-primary', 'text-white', 'shadow-lg');
+        btnSew.classList.remove('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300', 'dark:bg-gray-800', 'dark:text-gray-300', 'dark:hover:bg-gray-700');
+        
+        btnOtros.classList.remove('bg-primary', 'text-white', 'shadow-lg');
+        btnOtros.classList.add('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300', 'dark:bg-gray-800', 'dark:text-gray-300', 'dark:hover:bg-gray-700');
+        
+        filterProducts('sew');
+      });
+
+      btnOtros.addEventListener('click', () => {
+        btnOtros.classList.add('bg-primary', 'text-white', 'shadow-lg');
+        btnOtros.classList.remove('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300', 'dark:bg-gray-800', 'dark:text-gray-300', 'dark:hover:bg-gray-700');
+        
+        btnSew.classList.remove('bg-primary', 'text-white', 'shadow-lg');
+        btnSew.classList.add('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300', 'dark:bg-gray-800', 'dark:text-gray-300', 'dark:hover:bg-gray-700');
+        
+        filterProducts('otros');
+      });
+
+      // Inicializa con filtro de SEW
+      filterProducts('sew');
+    };
+
+    document.addEventListener('astro:page-load', setupFilters);
+    setupFilters(); // Fallback in case of raw load
+  </script>
 </Layout>
