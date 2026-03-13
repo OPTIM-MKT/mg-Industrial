@@ -37,30 +37,30 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || Astro.url.origin)
 
     <SEO
       title={title}
-      titleTemplate="%s - MG Industrial Imports"
+      titleTemplate="%s - Motorreductores"
       description={description}
       canonical={canonicalURL}
       charset="UTF-8"
       openGraph={{
         basic: {
-          title: `${title} - MG Industrial Imports`,
+          title: `${title} - Motorreductores`,
           type: "website",
           image: socialImageURL,
         },
         optional: {
           description: description,
           locale: "es_MX",
-          siteName: "MG Industrial Imports",
+          siteName: "Motorreductores",
         },
         image: {
-          alt: "MG Industrial Imports",
+          alt: "Motorreductores",
           width: 1200,
           height: 630,
         },
       }}
       twitter={{
         card: "summary_large_image",
-        title: `${title} - MG Industrial Imports`,
+        title: `${title} - Motorreductores`,
         description: description,
         image: socialImageURL,
       }}
